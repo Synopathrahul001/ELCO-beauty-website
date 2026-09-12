@@ -535,4 +535,9 @@ skills along with an introduction to computer-vision-based web
 experiences.
 through CDN-hosted resources.
 
-🛠️ Technologies Used
+<img width="1837" height="875" alt="Screenshot 2026-09-12 070434" src="https://github.com/user-attachments/assets/6e43f3e9-cb5d-4bb5-af4d-1f4d504f6a95" />
+
+
+<img width="1837" height="875" alt="Screenshot 2026-09-12 070434" src="https://github.com/user-attachments/assets/4624e014-a632-4695-9eed-b4c02f737581" />
+
+<img width="1892" height="822" alt="Screenshot 2026-09-12 070825" src="https://github.com/user-attachments/assets/5ce917da-c655-4c77-89c1-b95bcd39044e" />
