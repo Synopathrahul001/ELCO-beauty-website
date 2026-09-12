@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Your Perfect Lipstick Shade</title>
+
+    <link rel="stylesheet" href="quiz.css">
+</head>
+
+<body>
+
+    <main class="quiz-page">
+
+        <!-- Header -->
+        <header class="quiz-header">
+
+            <a href="index.html" class="brand">
+                ELCO
+            </a>
+
+            <a href="index.html" class="home-link">
+                ← Back to Home
+            </a>
+
+        </header>
+
+
+        <!-- Quiz Container -->
+        <section class="quiz-container">
+
+            <div class="quiz-intro" id="quizIntro">
+
+                <span class="eyebrow">SHADE FINDER</span>
+
+                <h1>
+                    Find Your
+                    <span>Perfect Lip Shade</span>
+                </h1>
+
+                <p>
+                    Answer 10 quick questions and discover the lipstick
+                    colors that complement your natural coloring and style.
+                </p>
+
+                <div class="quiz-info">
+
+                    <div>
+                        <strong>10</strong>
+                        <span>Questions</span>
+                    </div>
+
+                    <div>
+                        <strong>60</strong>
+                        <span>Seconds</span>
+                    </div>
+
+                    <div>
+                        <strong>100%</strong>
+                        <span>Personalized</span>
+                    </div>
+
+                </div>
+
+                <button class="primary-btn" id="startQuiz">
+                    Start My Shade Quiz
+                </button>
+
+            </div>
+
+
+            <!-- Actual Quiz -->
+            <div class="quiz-box hidden" id="quizBox">
+
+                <div class="progress-area">
+
+                    <div class="progress-top">
+
+                        <span id="questionNumber">
+                            Question 1 of 10
+                        </span>
+
+                        <span id="progressPercent">
+                            10%
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div id="progressFill"></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="question-card">
+
+                    <span class="question-category" id="questionCategory">
+                        YOUR UNDERTONE
+                    </span>
+
+                    <h2 id="questionText">
+                        Which jewelry looks best on you?
+                    </h2>
+
+                    <p class="question-help" id="questionHelp">
+                        Choose the option you naturally reach for.
+                    </p>
+
+                    <div class="answers" id="answers"></div>
+
+                </div>
+
+
+                <div class="quiz-navigation">
+
+                    <button
+                        class="secondary-btn"
+                        id="previousBtn"
+                        disabled>
+                        ← Previous
+                    </button>
+
+                    <button
+                        class="primary-btn"
+                        id="nextBtn"
+                        disabled>
+                        Next →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Results -->
+            <div class="result-box hidden" id="resultBox">
+
+                <span class="eyebrow">YOUR PERSONAL SHADE PROFILE</span>
+
+                <div class="result-icon" id="resultIcon">
+                    ✦
+                </div>
+
+                <h1>
+                    Your Perfect Shade Family
+                </h1>
+
+                <h2 id="resultTitle">
+                    Warm Rose
+                </h2>
+
+                <p id="resultDescription">
+                    Your answers suggest that warm, rosy shades will
+                    beautifully complement your natural coloring.
+                </p>
+
+
+                <div class="shade-recommendations">
+
+                    <div class="recommended-shade">
+
+                        <div
+                            class="shade-circle"
+                            id="shadeOneColor">
+                        </div>
+
+                        <h3 id="shadeOneName">
+                            Rosewood
+                        </h3>
+
+                        <p id="shadeOneDescription">
+                            Everyday elegant
+                        </p>
+
+                    </div>
+
+
+                    <div class="recommended-shade featured">
+
+                        <span class="best-match">
+                            BEST MATCH
+                        </span>
+
+                        <div
+                            class="shade-circle"
+                            id="shadeTwoColor">
+                        </div>
+
+                        <h3 id="shadeTwoName">
+                            Warm Rose
+                        </h3>
+
+                        <p id="shadeTwoDescription">
+                            Your signature shade
+                        </p>
+
+                    </div>
+
+
+                    <div class="recommended-shade">
+
+                        <div
+                            class="shade-circle"
+                            id="shadeThreeColor">
+                        </div>
+
+                        <h3 id="shadeThreeName">
+                            Terracotta
+                        </h3>
+
+                        <p id="shadeThreeDescription">
+                            Bold & beautiful
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="result-actions">
+
+                    <button
+                        class="primary-btn"
+                        id="shopBtn">
+                        Explore These Shades
+                    </button>
+
+                    <button
+                        class="text-btn"
+                        id="homeBtn">
+                        ← Back to Home
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="quiz.js"></script>
+
+</body>
+
+</html>

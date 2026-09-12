@@ -1,0 +1,2298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>ELCO — Lip Virtual Try-On</title>
+
+<link rel="preconnect"
+      href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet">
+
+
+<style>
+
+:root{
+    --primary:#8f1f2b;
+    --primary-dark:#6b1620;
+    --ink:#241b1c;
+    --muted:#7a6f70;
+    --paper:#faf6f4;
+    --card:#ffffff;
+    --line:#ecdfdd;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+}
+
+
+/* ================= HEADER ================= */
+
+header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:18px 28px;
+
+    border-bottom:1px solid var(--line);
+
+    background:var(--card);
+}
+
+header a{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:14px;
+}
+
+header a:hover{
+    color:var(--primary);
+}
+
+header h1{
+    font-family:'Playfair Display',serif;
+    font-size:22px;
+    margin:0;
+    letter-spacing:.2px;
+}
+
+header h1 span{
+    color:var(--primary);
+}
+
+
+/* ================= MAIN ================= */
+
+main{
+    max-width:1080px;
+
+    margin:0 auto;
+
+    padding:32px 20px 60px;
+
+    display:grid;
+
+    grid-template-columns:1.3fr 1fr;
+
+    gap:28px;
+}
+
+
+@media(max-width:820px){
+
+    main{
+        grid-template-columns:1fr;
+    }
+
+}
+
+
+/* ================= TRY ON STAGE ================= */
+
+.stage{
+
+    background:#111;
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+    position:relative;
+
+    aspect-ratio:4/3;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+
+.stage video,
+.stage canvas{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+}
+
+
+.stage video{
+    opacity:0;
+}
+
+
+.stage-message{
+
+    position:relative;
+
+    z-index:2;
+
+    color:#e9d9da;
+
+    font-size:14px;
+
+    text-align:center;
+
+    padding:0 24px;
+}
+
+
+.stage-message.hidden{
+    display:none;
+}
+
+
+/* ================= CAMERA CONTROLS ================= */
+
+.stage-controls{
+
+    position:absolute;
+
+    bottom:14px;
+
+    left:0;
+    right:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:10px;
+
+    z-index:3;
+
+    flex-wrap:wrap;
+}
+
+
+.pill-btn{
+
+    background:rgba(255,255,255,.92);
+
+    border:none;
+
+    border-radius:999px;
+
+    padding:9px 16px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    color:var(--ink);
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+}
+
+
+.pill-btn.active{
+
+    background:var(--primary);
+
+    color:#fff;
+}
+
+
+.pill-btn:hover{
+    filter:brightness(.97);
+}
+
+
+.pill-btn:disabled{
+
+    opacity:.45;
+
+    cursor:not-allowed;
+}
+
+
+/* ================= PANEL ================= */
+
+.panel{
+
+    background:var(--card);
+
+    border:1px solid var(--line);
+
+    border-radius:16px;
+
+    padding:22px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+}
+
+
+.panel h2{
+
+    font-family:'Playfair Display',serif;
+
+    font-size:18px;
+
+    margin:0;
+}
+
+
+.panel p.hint{
+
+    margin:5px 0 0;
+
+    font-size:13px;
+
+    color:var(--muted);
+
+    line-height:1.5;
+}
+
+
+/* ================= LIPSTICK COLORS ================= */
+
+.swatches{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fill,minmax(70px,1fr));
+
+    gap:12px;
+}
+
+
+.swatch{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:6px;
+
+    cursor:pointer;
+
+    background:none;
+
+    border:none;
+
+    font-family:inherit;
+}
+
+
+.swatch .dot{
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:50%;
+
+    border:2px solid #fff;
+
+    box-shadow:
+        0 0 0 1px var(--line);
+
+    transition:box-shadow .15s,
+               transform .15s;
+}
+
+
+.swatch:hover .dot{
+
+    transform:scale(1.08);
+}
+
+
+.swatch.selected .dot{
+
+    box-shadow:
+        0 0 0 2px var(--primary);
+}
+
+
+.swatch .label{
+
+    font-size:10.5px;
+
+    color:var(--muted);
+
+    text-align:center;
+}
+
+
+/* ================= INTENSITY ================= */
+
+.intensity-row{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+}
+
+
+.intensity-row label{
+
+    font-size:13px;
+
+    color:var(--muted);
+
+    display:flex;
+
+    justify-content:space-between;
+}
+
+
+input[type="range"]{
+
+    width:100%;
+
+    accent-color:var(--primary);
+}
+
+
+/* ================= FINISH ================= */
+
+.finish-row{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+}
+
+
+.finish-row label{
+
+    font-size:13px;
+
+    color:var(--muted);
+}
+
+
+.finish-options{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:8px;
+}
+
+
+.finish-btn{
+
+    border:1px solid var(--line);
+
+    background:#fff;
+
+    border-radius:8px;
+
+    padding:9px 5px;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    color:var(--muted);
+}
+
+
+.finish-btn.active{
+
+    border-color:var(--primary);
+
+    background:#fff5f4;
+
+    color:var(--primary);
+}
+
+
+/* ================= UPLOAD ================= */
+
+.upload-btn{
+
+    border:1.5px dashed var(--primary);
+
+    color:var(--primary-dark);
+
+    background:#fff6f5;
+
+    border-radius:10px;
+
+    padding:12px;
+
+    text-align:center;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+
+.upload-btn:hover{
+
+    background:#fdeceb;
+}
+
+
+/* ================= STATUS ================= */
+
+.status{
+
+    font-size:12.5px;
+
+    color:var(--muted);
+
+    min-height:16px;
+}
+
+
+.status.error{
+
+    color:var(--primary);
+}
+
+
+/* ================= FOOTER ================= */
+
+footer{
+
+    text-align:center;
+
+    font-size:12px;
+
+    color:var(--muted);
+
+    padding-bottom:30px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+    <h1>
+        ELCO
+        <span>Lip Try-On</span>
+    </h1>
+
+    <a href="index.html">
+        &larr; Back to shop
+    </a>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main>
+
+
+    <!-- ================= CAMERA ================= -->
+
+    <div class="stage"
+         id="stage">
+
+
+        <video
+            id="video"
+            playsinline
+            autoplay
+            muted>
+        </video>
+
+
+        <canvas
+            id="canvas">
+        </canvas>
+
+
+        <p
+            class="stage-message"
+            id="stageMessage">
+
+            Loading lip virtual try-on…
+
+        </p>
+
+
+        <div class="stage-controls">
+
+
+            <button
+                class="pill-btn active"
+                id="btnCamera">
+
+                🎥 Live Camera
+
+            </button>
+
+
+            <button
+                class="pill-btn"
+                id="btnUpload">
+
+                🖼 Upload Photo
+
+            </button>
+
+
+            <button
+                class="pill-btn"
+                id="btnMirror"
+                title="Flip camera view">
+
+                ↔ Mirror
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= FILE INPUT ================= -->
+
+    <input
+        type="file"
+        id="fileInput"
+        accept="image/*"
+        style="display:none">
+
+
+
+    <!-- ================= LIP PANEL ================= -->
+
+    <div class="panel">
+
+
+        <div>
+
+            <h2>
+                Choose Your Lip Shade
+            </h2>
+
+            <p class="hint">
+
+                Choose a lipstick shade to preview
+                it on your lips in real time.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- ================= SHADES ================= -->
+
+        <div
+            class="swatches"
+            id="swatches">
+        </div>
+
+
+
+        <!-- ================= INTENSITY ================= -->
+
+        <div class="intensity-row">
+
+            <label>
+
+                <span>
+                    Lip Color Intensity
+                </span>
+
+                <span id="intensityValue">
+                    70%
+                </span>
+
+            </label>
+
+
+            <input
+                type="range"
+                id="intensity"
+                min="20"
+                max="100"
+                value="70">
+
+        </div>
+
+
+
+        <!-- ================= FINISH ================= -->
+
+        <div class="finish-row">
+
+            <label>
+                Lip Finish
+            </label>
+
+
+            <div class="finish-options">
+
+
+                <button
+                    class="finish-btn active"
+                    data-finish="matte">
+
+                    Matte
+
+                </button>
+
+
+                <button
+                    class="finish-btn"
+                    data-finish="cream">
+
+                    Cream
+
+                </button>
+
+
+                <button
+                    class="finish-btn"
+                    data-finish="gloss">
+
+                    Gloss
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= UPLOAD ================= -->
+
+        <div
+            class="upload-btn"
+            id="uploadPrompt">
+
+            Upload a photo to try lip shades
+            on your own face
+
+        </div>
+
+
+
+        <!-- ================= STATUS ================= -->
+
+        <div
+            class="status"
+            id="status">
+        </div>
+
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    Works best in good lighting with your face
+    facing the camera directly.
+    Your photo is processed on your device
+    and never uploaded anywhere.
+
+</footer>
+
+
+
+<script type="module">
+
+
+/* =====================================================
+   MEDIAPIPE
+===================================================== */
+
+import {
+
+    FilesetResolver,
+
+    FaceLandmarker
+
+}
+from
+"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+
+
+
+/* =====================================================
+   LIPSTICK PALETTE
+===================================================== */
+
+const PALETTE = [
+
+    {
+        name:"Ruby Red",
+        hex:"#A6192E"
+    },
+
+    {
+        name:"Classic Red",
+        hex:"#B3222E"
+    },
+
+    {
+        name:"Cherry",
+        hex:"#C51F3A"
+    },
+
+    {
+        name:"Nude Rose",
+        hex:"#C98374"
+    },
+
+    {
+        name:"Dusty Rose",
+        hex:"#B87879"
+    },
+
+    {
+        name:"Coral Pink",
+        hex:"#E17B72"
+    },
+
+    {
+        name:"Mauve",
+        hex:"#9C6B70"
+    },
+
+    {
+        name:"Berry",
+        hex:"#7B2D42"
+    },
+
+    {
+        name:"Deep Wine",
+        hex:"#5C1A28"
+    },
+
+    {
+        name:"Plum",
+        hex:"#702C4A"
+    },
+
+    {
+        name:"Chocolate",
+        hex:"#713D32"
+    },
+
+    {
+        name:"Nude",
+        hex:"#B97869"
+    }
+
+];
+
+
+
+/* =====================================================
+   LIP LANDMARKS
+===================================================== */
+
+const LIPS_OUTER = [
+
+    61,
+    146,
+    91,
+    181,
+    84,
+    17,
+    314,
+    405,
+    321,
+    375,
+    291,
+    409,
+    270,
+    269,
+    267,
+    0,
+    37,
+    39,
+    40,
+    185
+
+];
+
+
+const LIPS_INNER = [
+
+    78,
+    95,
+    88,
+    178,
+    87,
+    14,
+    317,
+    402,
+    318,
+    324,
+    308,
+    415,
+    310,
+    311,
+    312,
+    13,
+    82,
+    81,
+    80,
+    191
+
+];
+
+
+
+/* =====================================================
+   DOM REFERENCES
+===================================================== */
+
+const video =
+    document.getElementById("video");
+
+const canvas =
+    document.getElementById("canvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+const stageMessage =
+    document.getElementById("stageMessage");
+
+const statusEl =
+    document.getElementById("status");
+
+const swatchesEl =
+    document.getElementById("swatches");
+
+const intensitySlider =
+    document.getElementById("intensity");
+
+const intensityValue =
+    document.getElementById("intensityValue");
+
+const btnCamera =
+    document.getElementById("btnCamera");
+
+const btnUpload =
+    document.getElementById("btnUpload");
+
+const btnMirror =
+    document.getElementById("btnMirror");
+
+const fileInput =
+    document.getElementById("fileInput");
+
+const uploadPrompt =
+    document.getElementById("uploadPrompt");
+
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let currentColor =
+    PALETTE[0].hex;
+
+
+let intensity =
+    intensitySlider.value / 100;
+
+
+let finish =
+    "matte";
+
+
+let mirrored =
+    true;
+
+
+let mode =
+    "camera";
+
+
+let landmarkerVideo =
+    null;
+
+
+let landmarkerImage =
+    null;
+
+
+let stream =
+    null;
+
+
+let rafId =
+    null;
+
+
+let uploadedImage =
+    null;
+
+
+
+/* =====================================================
+   CREATE COLOR SWATCHES
+===================================================== */
+
+PALETTE.forEach(
+    (color,index)=>{
+
+
+        const btn =
+            document.createElement("button");
+
+
+        btn.className =
+            "swatch" +
+            (index === 0
+                ? " selected"
+                : "");
+
+
+        btn.innerHTML = `
+
+            <span
+                class="dot"
+                style="background:${color.hex}">
+            </span>
+
+            <span class="label">
+                ${color.name}
+            </span>
+
+        `;
+
+
+        btn.addEventListener(
+            "click",
+            ()=>{
+
+
+                currentColor =
+                    color.hex;
+
+
+                document
+                    .querySelectorAll(".swatch")
+                    .forEach(el =>
+                        el.classList.remove(
+                            "selected"
+                        )
+                    );
+
+
+                btn.classList.add(
+                    "selected"
+                );
+
+
+                if(
+                    mode === "photo" &&
+                    uploadedImage
+                ){
+
+                    renderPhoto();
+
+                }
+
+            }
+        );
+
+
+        swatchesEl.appendChild(btn);
+
+    }
+);
+
+
+
+/* =====================================================
+   INTENSITY
+===================================================== */
+
+intensitySlider.addEventListener(
+    "input",
+    ()=>{
+
+
+        intensity =
+            intensitySlider.value / 100;
+
+
+        intensityValue.textContent =
+            intensitySlider.value + "%";
+
+
+        if(
+            mode === "photo" &&
+            uploadedImage
+        ){
+
+            renderPhoto();
+
+        }
+
+    }
+);
+
+
+
+/* =====================================================
+   FINISH
+===================================================== */
+
+document
+    .querySelectorAll(".finish-btn")
+    .forEach(button=>{
+
+
+        button.addEventListener(
+            "click",
+            ()=>{
+
+
+                finish =
+                    button.dataset.finish;
+
+
+                document
+                    .querySelectorAll(".finish-btn")
+                    .forEach(btn =>
+                        btn.classList.remove(
+                            "active"
+                        )
+                    );
+
+
+                button.classList.add(
+                    "active"
+                );
+
+
+                if(
+                    mode === "photo" &&
+                    uploadedImage
+                ){
+
+                    renderPhoto();
+
+                }
+
+            }
+        );
+
+    });
+
+
+
+/* =====================================================
+   SETUP FACE LANDMARKER
+===================================================== */
+
+async function setupLandmarker(){
+
+
+    const filesetResolver =
+        await FilesetResolver.forVisionTasks(
+
+            "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+
+        );
+
+
+    const modelAssetPath =
+        "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+
+
+    [
+        landmarkerVideo,
+        landmarkerImage
+
+    ] = await Promise.all([
+
+
+        FaceLandmarker.createFromOptions(
+
+            filesetResolver,
+
+            {
+
+                baseOptions:{
+                    modelAssetPath
+                },
+
+                runningMode:"VIDEO",
+
+                numFaces:1,
+
+                outputFaceBlendshapes:false,
+
+                outputFacialTransformationMatrixes:false
+
+            }
+
+        ),
+
+
+        FaceLandmarker.createFromOptions(
+
+            filesetResolver,
+
+            {
+
+                baseOptions:{
+                    modelAssetPath
+                },
+
+                runningMode:"IMAGE",
+
+                numFaces:1,
+
+                outputFaceBlendshapes:false,
+
+                outputFacialTransformationMatrixes:false
+
+            }
+
+        )
+
+    ]);
+
+}
+
+
+
+/* =====================================================
+   CAMERA
+===================================================== */
+
+async function startCamera(){
+
+
+    if(
+        !navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia
+    ){
+
+        setStatus(
+            "This browser cannot access the camera. Use Upload Photo instead.",
+            true
+        );
+
+        return;
+
+    }
+
+
+    if(!window.isSecureContext){
+
+        setStatus(
+
+            "Live camera requires HTTPS or localhost. Use Upload Photo instead.",
+
+            true
+
+        );
+
+        return;
+
+    }
+
+
+    try{
+
+
+        stream =
+            await navigator.mediaDevices.getUserMedia({
+
+                video:{
+                    facingMode:"user"
+                },
+
+                audio:false
+
+            });
+
+
+        video.srcObject =
+            stream;
+
+
+        await video.play();
+
+
+        canvas.width =
+            video.videoWidth || 640;
+
+
+        canvas.height =
+            video.videoHeight || 480;
+
+
+        stageMessage.classList.add(
+            "hidden"
+        );
+
+
+        setStatus("");
+
+
+        loopCamera();
+
+
+    }
+    catch(error){
+
+
+        setStatus(
+
+            "Camera access was blocked. Allow camera permission or use Upload Photo.",
+
+            true
+
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   STOP CAMERA
+===================================================== */
+
+function stopCamera(){
+
+
+    if(rafId){
+
+        cancelAnimationFrame(
+            rafId
+        );
+
+        rafId = null;
+
+    }
+
+
+    if(stream){
+
+        stream
+            .getTracks()
+            .forEach(track =>
+                track.stop()
+            );
+
+        stream = null;
+
+    }
+
+}
+
+
+
+/* =====================================================
+   LIVE CAMERA LOOP
+===================================================== */
+
+function loopCamera(){
+
+
+    if(mode !== "camera")
+        return;
+
+
+    const now =
+        performance.now();
+
+
+    const result =
+        landmarkerVideo.detectForVideo(
+            video,
+            now
+        );
+
+
+    drawFrame(
+        video,
+        result,
+        mirrored
+    );
+
+
+    rafId =
+        requestAnimationFrame(
+            loopCamera
+        );
+
+}
+
+
+
+/* =====================================================
+   PHOTO UPLOAD
+===================================================== */
+
+fileInput.addEventListener(
+    "change",
+    event=>{
+
+
+        const file =
+            event.target.files[0];
+
+
+        if(!file)
+            return;
+
+
+        const img =
+            new Image();
+
+
+        img.onload =
+            async()=>{
+
+
+                uploadedImage =
+                    img;
+
+
+                canvas.width =
+                    img.naturalWidth;
+
+
+                canvas.height =
+                    img.naturalHeight;
+
+
+                setStatus(
+                    "Analyzing your photo…"
+                );
+
+
+                await renderPhoto();
+
+            };
+
+
+        img.src =
+            URL.createObjectURL(file);
+
+    }
+);
+
+
+
+/* =====================================================
+   RENDER PHOTO
+===================================================== */
+
+async function renderPhoto(){
+
+
+    if(!uploadedImage)
+        return;
+
+
+    try{
+
+
+        const result =
+            landmarkerImage.detect(
+                uploadedImage
+            );
+
+
+        drawFrame(
+            uploadedImage,
+            result,
+            false
+        );
+
+
+        const detected =
+            result.faceLandmarks &&
+            result.faceLandmarks.length;
+
+
+        setStatus(
+
+            detected
+
+                ? "Lips detected — try different shades!"
+
+                : "Couldn't detect your lips clearly. Try a brighter, front-facing photo.",
+
+            !detected
+
+        );
+
+    }
+    catch(error){
+
+
+        setStatus(
+
+            "Something went wrong analyzing the photo. Please try another image.",
+
+            true
+
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   DRAW FRAME
+===================================================== */
+
+function drawFrame(
+    source,
+    result,
+    mirror = mirrored
+){
+
+
+    ctx.save();
+
+
+    ctx.setTransform(
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+    );
+
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    if(mirror){
+
+        ctx.translate(
+            canvas.width,
+            0
+        );
+
+        ctx.scale(
+            -1,
+            1
+        );
+
+    }
+
+
+    ctx.drawImage(
+        source,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    ctx.restore();
+
+
+
+    ctx.save();
+
+
+    if(mirror){
+
+        ctx.translate(
+            canvas.width,
+            0
+        );
+
+        ctx.scale(
+            -1,
+            1
+        );
+
+    }
+
+
+    if(
+        result &&
+        result.faceLandmarks
+    ){
+
+        result.faceLandmarks.forEach(
+            face =>
+                paintLips(face)
+        );
+
+    }
+
+
+    ctx.restore();
+
+}
+
+
+
+/* =====================================================
+   LANDMARK TO PIXEL
+===================================================== */
+
+function toXY(landmark){
+
+    return [
+
+        landmark.x *
+        canvas.width,
+
+        landmark.y *
+        canvas.height
+
+    ];
+
+}
+
+
+
+/* =====================================================
+   PAINT LIPS
+===================================================== */
+
+function paintLips(face){
+
+
+    ctx.save();
+
+
+    /*
+        Multiply mode keeps some
+        natural lip texture visible.
+    */
+
+    ctx.globalCompositeOperation =
+        "multiply";
+
+
+    ctx.globalAlpha =
+        intensity;
+
+
+    ctx.fillStyle =
+        currentColor;
+
+
+    /* ================= OUTER LIPS ================= */
+
+    ctx.beginPath();
+
+
+    LIPS_OUTER.forEach(
+        (index,i)=>{
+
+
+            const [
+                x,
+                y
+            ] =
+                toXY(face[index]);
+
+
+            if(i === 0){
+
+                ctx.moveTo(
+                    x,
+                    y
+                );
+
+            }
+            else{
+
+                ctx.lineTo(
+                    x,
+                    y
+                );
+
+            }
+
+        }
+    );
+
+
+    ctx.closePath();
+
+
+
+    /* ================= INNER LIPS ================= */
+
+    ctx.moveTo(
+        canvas.width / 2,
+        canvas.height / 2
+    );
+
+
+    ctx.beginPath();
+
+
+    LIPS_INNER.forEach(
+        (index,i)=>{
+
+
+            const [
+                x,
+                y
+            ] =
+                toXY(face[index]);
+
+
+            if(i === 0){
+
+                ctx.moveTo(
+                    x,
+                    y
+                );
+
+            }
+            else{
+
+                ctx.lineTo(
+                    x,
+                    y
+                );
+
+            }
+
+        }
+    );
+
+
+    ctx.closePath();
+
+
+    /*
+        Fill outer shape and cut
+        out the mouth opening.
+    */
+
+    ctx.beginPath();
+
+
+    LIPS_OUTER.forEach(
+        (index,i)=>{
+
+
+            const [
+                x,
+                y
+            ] =
+                toXY(face[index]);
+
+
+            if(i === 0){
+
+                ctx.moveTo(
+                    x,
+                    y
+                );
+
+            }
+            else{
+
+                ctx.lineTo(
+                    x,
+                    y
+                );
+
+            }
+
+        }
+    );
+
+
+    ctx.closePath();
+
+
+    LIPS_INNER.forEach(
+        (index,i)=>{
+
+
+            const [
+                x,
+                y
+            ] =
+                toXY(face[index]);
+
+
+            if(i === 0){
+
+                ctx.moveTo(
+                    x,
+                    y
+                );
+
+            }
+            else{
+
+                ctx.lineTo(
+                    x,
+                    y
+                );
+
+            }
+
+        }
+    );
+
+
+    ctx.closePath();
+
+
+    ctx.fill(
+        "evenodd"
+    );
+
+
+    /* =================================================
+       FINISH EFFECT
+    ================================================= */
+
+    if(finish === "gloss"){
+
+        drawGloss(face);
+
+    }
+
+
+    else if(finish === "cream"){
+
+        ctx.globalCompositeOperation =
+            "source-over";
+
+        ctx.globalAlpha =
+            intensity * .10;
+
+        ctx.fillStyle =
+            "#ffffff";
+
+        drawLipHighlight(
+            face
+        );
+
+    }
+
+
+    ctx.restore();
+
+}
+
+
+
+/* =====================================================
+   GLOSS EFFECT
+===================================================== */
+
+function drawGloss(face){
+
+
+    ctx.save();
+
+
+    ctx.globalCompositeOperation =
+        "screen";
+
+
+    ctx.globalAlpha =
+        intensity * .28;
+
+
+    ctx.fillStyle =
+        "#ffffff";
+
+
+    const points = [
+
+        face[0],
+        face[13],
+        face[14],
+        face[17]
+
+    ];
+
+
+    const xs =
+        points.map(
+            p => p.x * canvas.width
+        );
+
+
+    const ys =
+        points.map(
+            p => p.y * canvas.height
+        );
+
+
+    const minX =
+        Math.min(...xs);
+
+
+    const maxX =
+        Math.max(...xs);
+
+
+    const minY =
+        Math.min(...ys);
+
+
+    const maxY =
+        Math.max(...ys);
+
+
+    ctx.beginPath();
+
+
+    ctx.ellipse(
+
+        (minX + maxX) / 2,
+
+        (minY + maxY) / 2,
+
+        (maxX - minX) * .25,
+
+        (maxY - minY) * .18,
+
+        0,
+
+        0,
+
+        Math.PI * 2
+
+    );
+
+
+    ctx.fill();
+
+
+    ctx.restore();
+
+}
+
+
+
+/* =====================================================
+   CREAM HIGHLIGHT
+===================================================== */
+
+function drawLipHighlight(face){
+
+
+    const [
+        x1,
+        y1
+    ] =
+        toXY(face[61]);
+
+
+    const [
+        x2,
+        y2
+    ] =
+        toXY(face[291]);
+
+
+    const centerX =
+        (x1 + x2) / 2;
+
+
+    const centerY =
+        (y1 + y2) / 2;
+
+
+    const width =
+        Math.abs(x2 - x1);
+
+
+    ctx.beginPath();
+
+
+    ctx.ellipse(
+
+        centerX,
+
+        centerY,
+
+        width * .18,
+
+        width * .055,
+
+        0,
+
+        0,
+
+        Math.PI * 2
+
+    );
+
+
+    ctx.fill();
+
+}
+
+
+
+/* =====================================================
+   CAMERA BUTTON
+===================================================== */
+
+btnCamera.addEventListener(
+    "click",
+    async()=>{
+
+
+        if(mode === "camera")
+            return;
+
+
+        mode =
+            "camera";
+
+
+        btnCamera.classList.add(
+            "active"
+        );
+
+
+        btnUpload.classList.remove(
+            "active"
+        );
+
+
+        uploadPrompt.style.display =
+            "none";
+
+
+        fileInput.value =
+            "";
+
+
+        uploadedImage =
+            null;
+
+
+        setStatus("");
+
+
+        stageMessage.classList.add(
+            "hidden"
+        );
+
+
+        await startCamera();
+
+    }
+);
+
+
+
+/* =====================================================
+   UPLOAD BUTTON
+===================================================== */
+
+btnUpload.addEventListener(
+    "click",
+    ()=>{
+
+
+        mode =
+            "photo";
+
+
+        stopCamera();
+
+
+        btnUpload.classList.add(
+            "active"
+        );
+
+
+        btnCamera.classList.remove(
+            "active"
+        );
+
+
+        uploadPrompt.style.display =
+            "block";
+
+
+        setStatus("");
+
+
+        fileInput.click();
+
+    }
+);
+
+
+
+/* =====================================================
+   UPLOAD PROMPT
+===================================================== */
+
+uploadPrompt.addEventListener(
+    "click",
+    ()=>{
+        fileInput.click();
+    }
+);
+
+
+
+/* =====================================================
+   MIRROR
+===================================================== */
+
+btnMirror.addEventListener(
+    "click",
+    ()=>{
+
+
+        mirrored =
+            !mirrored;
+
+
+        btnMirror.classList.toggle(
+            "active",
+            mirrored
+        );
+
+
+        if(
+            mode === "photo" &&
+            uploadedImage
+        ){
+
+            renderPhoto();
+
+        }
+
+    }
+);
+
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+function setStatus(
+    message,
+    isError = false
+){
+
+    statusEl.textContent =
+        message;
+
+
+    statusEl.classList.toggle(
+        "error",
+        isError
+    );
+
+}
+
+
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
+(async function init(){
+
+
+    const cameraPossible =
+
+        !!(
+            navigator.mediaDevices &&
+            navigator.mediaDevices.getUserMedia
+        )
+
+        &&
+
+        window.isSecureContext;
+
+
+    try{
+
+
+        stageMessage.textContent =
+            "Loading lip virtual try-on…";
+
+
+        await setupLandmarker();
+
+
+    }
+    catch(error){
+
+
+        stageMessage.textContent =
+            "Couldn't load the lip virtual try-on. Check your internet connection and refresh.";
+
+
+        setStatus(
+
+            String(
+                error.message ||
+                error
+            ),
+
+            true
+
+        );
+
+
+        return;
+
+    }
+
+
+
+    if(!cameraPossible){
+
+
+        stageMessage.textContent =
+            "Live camera isn't available on this connection — use Upload Photo.";
+
+
+        btnCamera.disabled =
+            true;
+
+
+        btnCamera.style.opacity =
+            ".45";
+
+
+        btnCamera.style.cursor =
+            "not-allowed";
+
+
+        mode =
+            "photo";
+
+
+        btnUpload.classList.add(
+            "active"
+        );
+
+
+        btnCamera.classList.remove(
+            "active"
+        );
+
+
+        uploadPrompt.style.display =
+            "block";
+
+
+        setStatus(
+
+            "For Live Camera, serve this page over HTTPS or localhost."
+
+        );
+
+
+        return;
+
+    }
+
+
+
+    stageMessage.textContent =
+        "Starting camera…";
+
+
+    await startCamera();
+
+
+})();
+
+</script>
+
+</body>
+</html>
+```

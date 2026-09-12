@@ -1,0 +1,1937 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ELCO — Nail Virtual Try-On</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#8f1f2b;
+    --primary-dark:#6b1620;
+    --ink:#241b1c;
+    --muted:#7a6f70;
+    --paper:#faf6f4;
+    --card:#ffffff;
+    --line:#ecdfdd;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+}
+
+/* ================= HEADER ================= */
+
+header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 28px;
+    border-bottom:1px solid var(--line);
+    background:#fff;
+}
+
+header h1{
+    font-family:'Playfair Display',serif;
+    font-size:22px;
+    margin:0;
+}
+
+header h1 span{
+    color:var(--primary);
+}
+
+header a{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:14px;
+}
+
+header a:hover{
+    color:var(--primary);
+}
+
+/* ================= MAIN ================= */
+
+main{
+    max-width:1100px;
+    margin:auto;
+    padding:32px 20px 60px;
+
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:28px;
+}
+
+@media(max-width:820px){
+    main{
+        grid-template-columns:1fr;
+    }
+}
+
+/* ================= CAMERA STAGE ================= */
+
+.stage{
+    background:#111;
+    border-radius:18px;
+    overflow:hidden;
+    position:relative;
+    aspect-ratio:4/3;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
+}
+
+.stage video,
+.stage canvas{
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+}
+
+.stage video{
+    opacity:0;
+}
+
+.stage-message{
+    position:relative;
+    z-index:2;
+
+    color:#eadcdd;
+    font-size:14px;
+    text-align:center;
+
+    padding:0 25px;
+}
+
+.stage-message.hidden{
+    display:none;
+}
+
+/* ================= CONTROLS ================= */
+
+.stage-controls{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:14px;
+
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:9px;
+
+    z-index:5;
+}
+
+.pill-btn{
+    background:rgba(255,255,255,.94);
+    border:none;
+
+    border-radius:999px;
+    padding:9px 15px;
+
+    font-size:13px;
+    font-weight:600;
+
+    color:var(--ink);
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.pill-btn.active{
+    background:var(--primary);
+    color:#fff;
+}
+
+.pill-btn:hover{
+    filter:brightness(.97);
+}
+
+.pill-btn:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+/* ================= PANEL ================= */
+
+.panel{
+    background:var(--card);
+
+    border:1px solid var(--line);
+    border-radius:18px;
+
+    padding:22px;
+
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.panel h2{
+    font-family:'Playfair Display',serif;
+    font-size:19px;
+    margin:0 0 5px;
+}
+
+.hint{
+    margin:0;
+
+    font-size:13px;
+    color:var(--muted);
+
+    line-height:1.5;
+}
+
+/* ================= SHADE GRID ================= */
+
+.swatches{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+
+.swatch{
+    border:none;
+    background:none;
+
+    cursor:pointer;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    gap:7px;
+
+    font-family:inherit;
+}
+
+.swatch .dot{
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+
+    border:2px solid #fff;
+
+    box-shadow:
+        0 0 0 1px var(--line),
+        0 4px 8px rgba(0,0,0,.08);
+
+    transition:.18s;
+}
+
+.swatch:hover .dot{
+    transform:scale(1.08);
+}
+
+.swatch.selected .dot{
+    box-shadow:
+        0 0 0 2px var(--primary),
+        0 4px 10px rgba(0,0,0,.12);
+}
+
+.swatch .label{
+    font-size:10.5px;
+    color:var(--muted);
+    text-align:center;
+}
+
+/* ================= OPTIONS ================= */
+
+.option{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.option label{
+    display:flex;
+    justify-content:space-between;
+
+    font-size:13px;
+    color:var(--muted);
+}
+
+input[type="range"]{
+    width:100%;
+    accent-color:var(--primary);
+}
+
+/* ================= STYLE BUTTONS ================= */
+
+.style-options{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+}
+
+.style-btn{
+    border:1px solid var(--line);
+    background:#fff;
+
+    padding:9px 5px;
+
+    border-radius:9px;
+
+    font-size:11px;
+    font-weight:600;
+
+    cursor:pointer;
+    color:var(--muted);
+}
+
+.style-btn.active{
+    border-color:var(--primary);
+    background:#fff5f4;
+    color:var(--primary);
+}
+
+/* ================= UPLOAD ================= */
+
+.upload-btn{
+    border:1.5px dashed var(--primary);
+
+    color:var(--primary-dark);
+    background:#fff6f5;
+
+    border-radius:10px;
+
+    padding:12px;
+
+    text-align:center;
+
+    font-size:13px;
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+.upload-btn:hover{
+    background:#fdeceb;
+}
+
+/* ================= STATUS ================= */
+
+.status{
+    font-size:12.5px;
+    color:var(--muted);
+
+    min-height:16px;
+}
+
+.status.error{
+    color:var(--primary);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+
+    font-size:12px;
+    color:var(--muted);
+
+    padding-bottom:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>
+        ELCO <span>Nail Try-On</span>
+    </h1>
+
+    <a href="index.html">
+        &larr; Back to shop
+    </a>
+
+</header>
+
+
+<main>
+
+    <!-- ================= CAMERA ================= -->
+
+    <div class="stage" id="stage">
+
+        <video
+            id="video"
+            playsinline
+            autoplay
+            muted>
+        </video>
+
+        <canvas id="canvas"></canvas>
+
+        <p
+            class="stage-message"
+            id="stageMessage">
+            Loading nail virtual try-on…
+        </p>
+
+
+        <div class="stage-controls">
+
+            <button
+                class="pill-btn active"
+                id="btnCamera">
+                🎥 Live Camera
+            </button>
+
+            <button
+                class="pill-btn"
+                id="btnUpload">
+                🖼 Upload Photo
+            </button>
+
+            <button
+                class="pill-btn"
+                id="btnMirror">
+                ↔ Mirror
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <input
+        type="file"
+        id="fileInput"
+        accept="image/*"
+        hidden>
+
+
+    <!-- ================= OPTIONS ================= -->
+
+    <div class="panel">
+
+        <div>
+
+            <h2>
+                Choose Your Nail Shade
+            </h2>
+
+            <p class="hint">
+                Show your hand to the camera with your
+                fingers spread for the best result.
+            </p>
+
+        </div>
+
+
+        <!-- ================= SHADES ================= -->
+
+        <div
+            class="swatches"
+            id="swatches">
+        </div>
+
+
+        <!-- ================= INTENSITY ================= -->
+
+        <div class="option">
+
+            <label>
+                <span>Polish Intensity</span>
+                <span id="intensityValue">80%</span>
+            </label>
+
+            <input
+                type="range"
+                id="intensity"
+                min="20"
+                max="100"
+                value="80">
+
+        </div>
+
+
+        <!-- ================= GLOSS ================= -->
+
+        <div class="option">
+
+            <label>
+                <span>Gloss</span>
+                <span id="glossValue">65%</span>
+            </label>
+
+            <input
+                type="range"
+                id="gloss"
+                min="0"
+                max="100"
+                value="65">
+
+        </div>
+
+
+        <!-- ================= NAIL STYLE ================= -->
+
+        <div class="option">
+
+            <label>
+                Nail Style
+            </label>
+
+            <div class="style-options">
+
+                <button
+                    class="style-btn active"
+                    data-style="solid">
+                    Solid
+                </button>
+
+                <button
+                    class="style-btn"
+                    data-style="french">
+                    French Tip
+                </button>
+
+                <button
+                    class="style-btn"
+                    data-style="glitter">
+                    Glitter
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= UPLOAD ================= -->
+
+        <div
+            class="upload-btn"
+            id="uploadPrompt">
+
+            Upload a photo to try nail shades on your own hand
+
+        </div>
+
+
+        <div
+            class="status"
+            id="status">
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    Works best in good lighting with your palm facing
+    the camera and fingers slightly separated.
+    Your photo is processed on your device and never uploaded anywhere.
+
+</footer>
+
+
+<script type="module">
+
+import {
+    FilesetResolver,
+    HandLandmarker
+} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+
+
+/* =========================================================
+   NAIL SHADE PALETTE
+========================================================= */
+
+const SHADES = [
+
+    {
+        name:"Classic Red",
+        hex:"#B3222E"
+    },
+
+    {
+        name:"Cherry",
+        hex:"#D62839"
+    },
+
+    {
+        name:"Nude Blush",
+        hex:"#D8A398"
+    },
+
+    {
+        name:"Soft Pink",
+        hex:"#E6A7B5"
+    },
+
+    {
+        name:"Coral",
+        hex:"#E8735A"
+    },
+
+    {
+        name:"Deep Wine",
+        hex:"#5C1A28"
+    },
+
+    {
+        name:"Plum",
+        hex:"#742F50"
+    },
+
+    {
+        name:"Espresso",
+        hex:"#3B2420"
+    },
+
+    {
+        name:"Chrome Silver",
+        hex:"#C7C9CC"
+    },
+
+    {
+        name:"Rose Gold",
+        hex:"#C98F88"
+    },
+
+    {
+        name:"Chocolate",
+        hex:"#6B4035"
+    },
+
+    {
+        name:"Black",
+        hex:"#171416"
+    }
+
+];
+
+
+/* =========================================================
+   DOM
+========================================================= */
+
+const video =
+    document.getElementById("video");
+
+const canvas =
+    document.getElementById("canvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+const stageMessage =
+    document.getElementById("stageMessage");
+
+const statusEl =
+    document.getElementById("status");
+
+const swatchesEl =
+    document.getElementById("swatches");
+
+const intensitySlider =
+    document.getElementById("intensity");
+
+const intensityValue =
+    document.getElementById("intensityValue");
+
+const glossSlider =
+    document.getElementById("gloss");
+
+const glossValue =
+    document.getElementById("glossValue");
+
+const btnCamera =
+    document.getElementById("btnCamera");
+
+const btnUpload =
+    document.getElementById("btnUpload");
+
+const btnMirror =
+    document.getElementById("btnMirror");
+
+const fileInput =
+    document.getElementById("fileInput");
+
+const uploadPrompt =
+    document.getElementById("uploadPrompt");
+
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let currentColor =
+    SHADES[0].hex;
+
+let intensity =
+    Number(intensitySlider.value) / 100;
+
+let gloss =
+    Number(glossSlider.value) / 100;
+
+let nailStyle =
+    "solid";
+
+let mirrored =
+    true;
+
+let mode =
+    "camera";
+
+let landmarkerVideo =
+    null;
+
+let landmarkerImage =
+    null;
+
+let stream =
+    null;
+
+let rafId =
+    null;
+
+let uploadedImage =
+    null;
+
+
+/* =========================================================
+   BUILD SHADE BUTTONS
+========================================================= */
+
+SHADES.forEach((shade,index)=>{
+
+    const button =
+        document.createElement("button");
+
+    button.className =
+        "swatch" +
+        (index === 0 ? " selected" : "");
+
+    button.innerHTML = `
+        <span
+            class="dot"
+            style="background:${shade.hex}">
+        </span>
+
+        <span class="label">
+            ${shade.name}
+        </span>
+    `;
+
+    button.addEventListener("click",()=>{
+
+        currentColor =
+            shade.hex;
+
+        document
+            .querySelectorAll(".swatch")
+            .forEach(el =>
+                el.classList.remove("selected")
+            );
+
+        button.classList.add("selected");
+
+        refreshPhoto();
+
+    });
+
+    swatchesEl.appendChild(button);
+
+});
+
+
+/* =========================================================
+   SLIDERS
+========================================================= */
+
+intensitySlider.addEventListener("input",()=>{
+
+    intensity =
+        Number(intensitySlider.value) / 100;
+
+    intensityValue.textContent =
+        intensitySlider.value + "%";
+
+    refreshPhoto();
+
+});
+
+
+glossSlider.addEventListener("input",()=>{
+
+    gloss =
+        Number(glossSlider.value) / 100;
+
+    glossValue.textContent =
+        glossSlider.value + "%";
+
+    refreshPhoto();
+
+});
+
+
+/* =========================================================
+   NAIL STYLE
+========================================================= */
+
+document
+    .querySelectorAll(".style-btn")
+    .forEach(button=>{
+
+        button.addEventListener("click",()=>{
+
+            nailStyle =
+                button.dataset.style;
+
+            document
+                .querySelectorAll(".style-btn")
+                .forEach(btn =>
+                    btn.classList.remove("active")
+                );
+
+            button.classList.add("active");
+
+            refreshPhoto();
+
+        });
+
+    });
+
+
+/* =========================================================
+   MEDIAPIPE SETUP
+========================================================= */
+
+async function setupLandmarker(){
+
+    const filesetResolver =
+        await FilesetResolver.forVisionTasks(
+            "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+        );
+
+
+    const modelAssetPath =
+        "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+
+
+    [
+        landmarkerVideo,
+        landmarkerImage
+
+    ] = await Promise.all([
+
+        HandLandmarker.createFromOptions(
+            filesetResolver,
+            {
+                baseOptions:{
+                    modelAssetPath
+                },
+
+                runningMode:"VIDEO",
+
+                numHands:2
+            }
+        ),
+
+        HandLandmarker.createFromOptions(
+            filesetResolver,
+            {
+                baseOptions:{
+                    modelAssetPath
+                },
+
+                runningMode:"IMAGE",
+
+                numHands:2
+            }
+        )
+
+    ]);
+
+}
+
+
+/* =========================================================
+   CAMERA
+========================================================= */
+
+async function startCamera(){
+
+    if(
+        !navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia
+    ){
+
+        setStatus(
+            "Camera is not supported. Please upload a photo.",
+            true
+        );
+
+        return;
+    }
+
+
+    if(!window.isSecureContext){
+
+        setStatus(
+            "Camera requires HTTPS or localhost. Use Upload Photo when opening this file directly.",
+            true
+        );
+
+        return;
+    }
+
+
+    try{
+
+        stream =
+            await navigator.mediaDevices.getUserMedia({
+
+                video:{
+                    facingMode:"user"
+                },
+
+                audio:false
+
+            });
+
+
+        video.srcObject =
+            stream;
+
+        await video.play();
+
+
+        canvas.width =
+            video.videoWidth || 640;
+
+        canvas.height =
+            video.videoHeight || 480;
+
+
+        stageMessage.classList.add(
+            "hidden"
+        );
+
+        setStatus("");
+
+        loopCamera();
+
+    }
+
+    catch(error){
+
+        setStatus(
+            "Camera access was blocked. Please allow camera permission or use Upload Photo.",
+            true
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   STOP CAMERA
+========================================================= */
+
+function stopCamera(){
+
+    if(rafId){
+
+        cancelAnimationFrame(
+            rafId
+        );
+
+        rafId = null;
+
+    }
+
+
+    if(stream){
+
+        stream
+            .getTracks()
+            .forEach(track =>
+                track.stop()
+            );
+
+        stream = null;
+
+    }
+
+}
+
+
+/* =========================================================
+   LIVE CAMERA LOOP
+========================================================= */
+
+function loopCamera(){
+
+    if(mode !== "camera")
+        return;
+
+
+    const now =
+        performance.now();
+
+
+    const result =
+        landmarkerVideo.detectForVideo(
+            video,
+            now
+        );
+
+
+    drawFrame(
+        video,
+        result,
+        mirrored
+    );
+
+
+    rafId =
+        requestAnimationFrame(
+            loopCamera
+        );
+
+}
+
+
+/* =========================================================
+   PHOTO UPLOAD
+========================================================= */
+
+fileInput.addEventListener("change",event=>{
+
+    const file =
+        event.target.files[0];
+
+    if(!file)
+        return;
+
+
+    const image =
+        new Image();
+
+
+    image.onload = async()=>{
+
+        uploadedImage =
+            image;
+
+        canvas.width =
+            image.naturalWidth;
+
+        canvas.height =
+            image.naturalHeight;
+
+
+        setStatus(
+            "Analyzing your hand..."
+        );
+
+
+        await renderPhoto();
+
+    };
+
+
+    image.src =
+        URL.createObjectURL(file);
+
+});
+
+
+/* =========================================================
+   RENDER PHOTO
+========================================================= */
+
+async function renderPhoto(){
+
+    if(!uploadedImage)
+        return;
+
+
+    try{
+
+        const result =
+            landmarkerImage.detect(
+                uploadedImage
+            );
+
+
+        drawFrame(
+            uploadedImage,
+            result,
+            mirrored
+        );
+
+
+        const detected =
+            result.landmarks &&
+            result.landmarks.length > 0;
+
+
+        if(detected){
+
+            setStatus(
+                "Hand detected — try different shades!"
+            );
+
+        }else{
+
+            setStatus(
+                "Couldn't detect a hand clearly. Try a brighter photo with fingers spread.",
+                true
+            );
+
+        }
+
+    }
+
+    catch(error){
+
+        setStatus(
+            "Unable to analyze this photo. Please try another image.",
+            true
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   REFRESH PHOTO
+========================================================= */
+
+function refreshPhoto(){
+
+    if(
+        mode === "photo" &&
+        uploadedImage
+    ){
+
+        renderPhoto();
+
+    }
+
+}
+
+
+/* =========================================================
+   DRAW FRAME
+========================================================= */
+
+function drawFrame(
+    source,
+    result,
+    mirror = true
+){
+
+    ctx.save();
+
+    ctx.setTransform(
+        1,0,0,1,0,0
+    );
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    /* Draw original image */
+
+    if(mirror){
+
+        ctx.translate(
+            canvas.width,
+            0
+        );
+
+        ctx.scale(
+            -1,
+            1
+        );
+
+    }
+
+
+    ctx.drawImage(
+        source,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    ctx.restore();
+
+
+    /* Draw nails */
+
+    ctx.save();
+
+
+    if(mirror){
+
+        ctx.translate(
+            canvas.width,
+            0
+        );
+
+        ctx.scale(
+            -1,
+            1
+        );
+
+    }
+
+
+    if(
+        result &&
+        result.landmarks
+    ){
+
+        result.landmarks.forEach(
+            hand => paintNails(hand)
+        );
+
+    }
+
+
+    ctx.restore();
+
+}
+
+
+/* =========================================================
+   MEDIAPIPE HAND LANDMARKS
+
+   4  = thumb tip
+   8  = index tip
+   12 = middle tip
+   16 = ring tip
+   20 = pinky tip
+========================================================= */
+
+const FINGERS = [
+
+    {
+        tip:4,
+        dip:3,
+        pip:2
+    },
+
+    {
+        tip:8,
+        dip:7,
+        pip:6
+    },
+
+    {
+        tip:12,
+        dip:11,
+        pip:10
+    },
+
+    {
+        tip:16,
+        dip:15,
+        pip:14
+    },
+
+    {
+        tip:20,
+        dip:19,
+        pip:18
+    }
+
+];
+
+
+/* =========================================================
+   CONVERT LANDMARK TO PIXELS
+========================================================= */
+
+function toXY(point){
+
+    return [
+
+        point.x *
+        canvas.width,
+
+        point.y *
+        canvas.height
+
+    ];
+
+}
+
+
+/* =========================================================
+   PAINT NAILS
+========================================================= */
+
+function paintNails(hand){
+
+    FINGERS.forEach(
+        ({tip,dip,pip})=>{
+
+            const [
+                tx,
+                ty
+            ] =
+                toXY(hand[tip]);
+
+
+            const [
+                dx,
+                dy
+            ] =
+                toXY(hand[dip]);
+
+
+            const [
+                px,
+                py
+            ] =
+                toXY(hand[pip]);
+
+
+            /* Nail direction */
+
+            const angle =
+                Math.atan2(
+                    ty - dy,
+                    tx - dx
+                );
+
+
+            /* Finger geometry */
+
+            const fingerLength =
+                Math.hypot(
+                    tx - py,
+                    ty - py
+                );
+
+
+            const fingerWidth =
+                Math.hypot(
+                    dx - px,
+                    dy - py
+                );
+
+
+            /*
+                Estimate nail dimensions.
+                These values intentionally stay
+                slightly smaller than the fingertip.
+            */
+
+            const nailWidth =
+                Math.max(
+                    fingerWidth * .65,
+                    8
+                );
+
+
+            const nailHeight =
+                Math.max(
+                    fingerWidth * .85,
+                    13
+                );
+
+
+            /* Position slightly behind tip */
+
+            const centerX =
+                tx -
+                Math.cos(angle) *
+                nailHeight *
+                .18;
+
+
+            const centerY =
+                ty -
+                Math.sin(angle) *
+                nailHeight *
+                .18;
+
+
+            drawNail(
+                centerX,
+                centerY,
+                nailWidth,
+                nailHeight,
+                angle
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   DRAW INDIVIDUAL NAIL
+========================================================= */
+
+function drawNail(
+    x,
+    y,
+    width,
+    height,
+    angle
+){
+
+    ctx.save();
+
+
+    ctx.translate(
+        x,
+        y
+    );
+
+
+    ctx.rotate(
+        angle -
+        Math.PI / 2
+    );
+
+
+    /*
+        Nail shadow
+    */
+
+    ctx.shadowColor =
+        "rgba(0,0,0,.15)";
+
+    ctx.shadowBlur =
+        3;
+
+    ctx.shadowOffsetY =
+        1;
+
+
+    /*
+        Main nail shape
+    */
+
+    ctx.globalAlpha =
+        intensity;
+
+    ctx.globalCompositeOperation =
+        "multiply";
+
+    ctx.fillStyle =
+        currentColor;
+
+
+    const radius =
+        width * .42;
+
+
+    roundedNailPath(
+        width,
+        height,
+        radius
+    );
+
+
+    ctx.fill();
+
+
+    /*
+        French tip
+    */
+
+    if(nailStyle === "french"){
+
+        ctx.globalCompositeOperation =
+            "source-over";
+
+        ctx.globalAlpha =
+            intensity * .95;
+
+        ctx.fillStyle =
+            "#fffdfc";
+
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            -width / 2,
+            -height / 2
+        );
+
+        ctx.quadraticCurveTo(
+            0,
+            -height / 2 - 2,
+            width / 2,
+            -height / 2
+        );
+
+        ctx.lineTo(
+            width / 2,
+            -height * .18
+        );
+
+        ctx.quadraticCurveTo(
+            0,
+            -height * .28,
+            -width / 2,
+            -height * .18
+        );
+
+        ctx.closePath();
+
+        ctx.fill();
+
+    }
+
+
+    /*
+        Glitter effect
+    */
+
+    if(nailStyle === "glitter"){
+
+        ctx.globalCompositeOperation =
+            "source-over";
+
+        ctx.globalAlpha =
+            intensity * .65;
+
+        ctx.fillStyle =
+            "rgba(255,255,255,.85)";
+
+
+        for(let i=0;i<6;i++){
+
+            const gx =
+                (Math.random() - .5) *
+                width *
+                .7;
+
+            const gy =
+                (Math.random() - .5) *
+                height *
+                .7;
+
+
+            ctx.beginPath();
+
+            ctx.arc(
+                gx,
+                gy,
+                Math.max(width * .035,1),
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+
+        }
+
+    }
+
+
+    /*
+        Gloss highlight
+    */
+
+    if(gloss > 0){
+
+        ctx.globalCompositeOperation =
+            "screen";
+
+        ctx.globalAlpha =
+            gloss * .38;
+
+        ctx.fillStyle =
+            "#ffffff";
+
+
+        ctx.beginPath();
+
+        ctx.ellipse(
+            -width * .16,
+            -height * .12,
+            width * .12,
+            height * .42,
+            -.15,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+    }
+
+
+    ctx.restore();
+
+}
+
+
+/* =========================================================
+   ROUNDED NAIL SHAPE
+========================================================= */
+
+function roundedNailPath(
+    width,
+    height,
+    radius
+){
+
+    const left =
+        -width / 2;
+
+    const right =
+        width / 2;
+
+    const top =
+        -height / 2;
+
+    const bottom =
+        height / 2;
+
+
+    ctx.beginPath();
+
+
+    /* Bottom */
+
+    ctx.moveTo(
+        left,
+        bottom - radius
+    );
+
+    ctx.quadraticCurveTo(
+        left,
+        bottom,
+        left + radius,
+        bottom
+    );
+
+
+    /* Right */
+
+    ctx.lineTo(
+        right - radius,
+        bottom
+    );
+
+    ctx.quadraticCurveTo(
+        right,
+        bottom,
+        right,
+        bottom - radius
+    );
+
+
+    /* Right side */
+
+    ctx.lineTo(
+        right,
+        top + radius
+    );
+
+
+    /* Rounded top */
+
+    ctx.quadraticCurveTo(
+        right,
+        top,
+        0,
+        top
+    );
+
+    ctx.quadraticCurveTo(
+        left,
+        top,
+        left,
+        top + radius
+    );
+
+
+    ctx.closePath();
+
+}
+
+
+/* =========================================================
+   CAMERA BUTTON
+========================================================= */
+
+btnCamera.addEventListener(
+    "click",
+    async()=>{
+
+        if(mode === "camera")
+            return;
+
+
+        mode =
+            "camera";
+
+
+        btnCamera.classList.add(
+            "active"
+        );
+
+        btnUpload.classList.remove(
+            "active"
+        );
+
+
+        uploadPrompt.style.display =
+            "none";
+
+
+        fileInput.value =
+            "";
+
+        uploadedImage =
+            null;
+
+
+        setStatus("");
+
+        stageMessage.classList.add(
+            "hidden"
+        );
+
+
+        await startCamera();
+
+    }
+);
+
+
+/* =========================================================
+   UPLOAD BUTTON
+========================================================= */
+
+btnUpload.addEventListener(
+    "click",
+    ()=>{
+
+        mode =
+            "photo";
+
+
+        stopCamera();
+
+
+        btnUpload.classList.add(
+            "active"
+        );
+
+        btnCamera.classList.remove(
+            "active"
+        );
+
+
+        uploadPrompt.style.display =
+            "block";
+
+
+        setStatus("");
+
+
+        fileInput.click();
+
+    }
+);
+
+
+/* =========================================================
+   UPLOAD PROMPT
+========================================================= */
+
+uploadPrompt.addEventListener(
+    "click",
+    ()=>{
+        fileInput.click();
+    }
+);
+
+
+/* =========================================================
+   MIRROR
+========================================================= */
+
+btnMirror.addEventListener(
+    "click",
+    ()=>{
+
+        mirrored =
+            !mirrored;
+
+
+        btnMirror.classList.toggle(
+            "active",
+            mirrored
+        );
+
+
+        refreshPhoto();
+
+    }
+);
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+function setStatus(
+    message,
+    isError = false
+){
+
+    statusEl.textContent =
+        message;
+
+    statusEl.classList.toggle(
+        "error",
+        isError
+    );
+
+}
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+(async function init(){
+
+    const cameraPossible =
+        !!(
+            navigator.mediaDevices &&
+            navigator.mediaDevices.getUserMedia
+        ) &&
+        window.isSecureContext;
+
+
+    try{
+
+        stageMessage.textContent =
+            "Loading nail virtual try-on…";
+
+
+        await setupLandmarker();
+
+    }
+
+    catch(error){
+
+        stageMessage.textContent =
+            "Couldn't load the virtual try-on. Check your internet connection and refresh.";
+
+        setStatus(
+            error.message || String(error),
+            true
+        );
+
+        return;
+
+    }
+
+
+    /*
+        If opened directly as file://,
+        camera will not work.
+    */
+
+    if(!cameraPossible){
+
+        stageMessage.textContent =
+            "Live camera isn't available here — use Upload Photo.";
+
+        btnCamera.disabled =
+            true;
+
+        btnCamera.style.opacity =
+            ".45";
+
+        btnCamera.style.cursor =
+            "not-allowed";
+
+
+        mode =
+            "photo";
+
+
+        btnUpload.classList.add(
+            "active"
+        );
+
+        btnCamera.classList.remove(
+            "active"
+        );
+
+        uploadPrompt.style.display =
+            "block";
+
+
+        setStatus(
+            "For Live Camera, run this page using HTTPS or localhost."
+        );
+
+
+        return;
+
+    }
+
+
+    stageMessage.textContent =
+        "Starting camera…";
+
+
+    await startCamera();
+
+})();
+
+</script>
+
+</body>
+</html>
+```
