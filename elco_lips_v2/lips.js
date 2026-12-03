@@ -1280,4 +1280,83 @@ document.getElementById("quizRestart").addEventListener("click",()=>{
 
 });
 
-renderQuizStep();
+// ===== Commercial video =====
+// ===== Commercial film =====
+(function () {
+    const stage = document.getElementById('videoStage');
+    const video = document.getElementById('adVideo');
+    const soundB = document.getElementById('videoSound');
+    const canvas = document.getElementById('sparkles');
+    const nameEl = document.getElementById('shadeName');
+    const swatches = [...stage.querySelectorAll('.swatch')];
+    if (!stage || !video) return;
+
+    /* keep video running */
+    const tryPlay = () => video.play().catch(e => console.warn('Video blocked:', e));
+    tryPlay();
+    ['click', 'touchstart', 'scroll'].forEach(ev =>
+        window.addEventListener(ev, () => video.paused && tryPlay(), { once: true, passive: true }));
+    video.addEventListener('error', () => console.error('Video failed to load: check path/codec'));
+    document.addEventListener('visibilitychange', () => !document.hidden && tryPlay());
+
+    /* sound */
+    soundB.addEventListener('click', () => {
+        video.muted = !video.muted;
+        soundB.innerHTML = video.muted
+            ? '<i class="fa-solid fa-volume-xmark"></i>'
+            : '<i class="fa-solid fa-volume-high"></i>';
+    });
+
+    /* shades: click to pick, auto-cycles until the user takes over */
+    let idx = 0;
+    function setShade(i) {
+        idx = i;
+        swatches.forEach((s, n) => s.classList.toggle('active', n === i));
+        stage.style.setProperty('--accent', swatches[i].dataset.color);
+        nameEl.textContent = swatches[i].dataset.name;
+    }
+    let timer = setInterval(() => setShade((idx + 1) % swatches.length), 4000);
+    swatches.forEach((s, i) => s.addEventListener('click', () => {
+        clearInterval(timer);
+        setShade(i);
+    }));
+
+    /* cursor glow */
+    stage.addEventListener('mousemove', e => {
+        const r = stage.getBoundingClientRect();
+        stage.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        stage.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+
+    /* reveal text when it scrolls into view */
+    new IntersectionObserver(([e]) => stage.classList.toggle('in', e.isIntersecting),
+        { threshold: 0.35 }).observe(stage);
+
+    /* gold dust */
+    const ctx = canvas.getContext('2d');
+    let W, H, running = true;
+    const resize = () => { W = canvas.width = stage.clientWidth; H = canvas.height = stage.clientHeight; };
+    resize(); window.addEventListener('resize', resize);
+
+    const make = (anywhere) => ({
+        x: Math.random() * W, y: anywhere ? Math.random() * H : H + 10,
+        r: Math.random() * 1.6 + .4, vy: Math.random() * .35 + .1,
+        d: Math.random() * 6.28, a: Math.random() * .5 + .25
+    });
+    const parts = Array.from({ length: 45 }, () => make(true));
+
+    (function draw() {
+        if (running) {
+            ctx.clearRect(0, 0, W, H);
+            ctx.shadowColor = '#e8cfa0'; ctx.shadowBlur = 10; ctx.fillStyle = '#f3dfb8';
+            parts.forEach((p, i) => {
+                p.y -= p.vy; p.d += .02; p.x += Math.sin(p.d) * .3;
+                ctx.globalAlpha = p.a * (.55 + .45 * Math.sin(p.d * 3));
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+                if (p.y < -10) parts[i] = make(false);
+            });
+        }
+        requestAnimationFrame(draw);
+    })();
+    new IntersectionObserver(([e]) => { running = e.isIntersecting; }).observe(stage);
+})();renderQuizStep();

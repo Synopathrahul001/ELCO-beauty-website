@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beauty Accessories</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#FBEFF3;--surface:#FFFFFF;--ink:#3A1328;--muted:#7A5668;--line:#EBD2DC;
+  --berry:#5B1A3E;--rose:#D9577F;--gold:#D9A22B;--teal:#2A8C8A;--violet:#7C5CC4;--peach:#E5795A;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B0E16;--surface:#2B1623;--ink:#F8E9F0;--muted:#C5A2B4;--line:#472A3B}}
+:root[data-theme="dark"]{--bg:#1B0E16;--surface:#2B1623;--ink:#F8E9F0;--muted:#C5A2B4;--line:#472A3B}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.hero{padding:64px 0 40px;position:relative;overflow:hidden}
+h1{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(2.8rem,9vw,6rem);line-height:.95;letter-spacing:-.03em;margin:0 0 20px;max-width:11ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:52ch;margin:0 0 28px}
+.swatch{position:absolute;right:-30px;top:0;width:min(460px,65%);height:100%;pointer-events:none}
+.swatch path{fill:none;stroke-width:26;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:sw 1.2s cubic-bezier(.3,.7,.3,1) forwards}
+.swatch path:nth-child(2){animation-delay:.2s}.swatch path:nth-child(3){animation-delay:.4s}.swatch path:nth-child(4){animation-delay:.6s}.swatch path:nth-child(5){animation-delay:.8s}
+@keyframes sw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.swatch path{animation:none;stroke-dashoffset:0}}
+.finder{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:40px}
+.finder h2{font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem;margin:0 0 4px}
+.finder p{margin:0 0 14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:500;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--berry)}
+.chip[aria-pressed="true"]{background:var(--berry);color:#fff;border-color:var(--berry)}
+.chip:focus-visible,summary:focus-visible,.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .top{height:96px;display:flex;align-items:center;padding:0 20px;gap:14px;color:#fff}
+.card .top svg{width:52px;height:52px;flex:none}
+.card h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.6rem;margin:0;letter-spacing:-.01em}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card p{margin:0}
+.meta{font-size:.92rem;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.when{align-self:flex-start;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.tip{display:none;background:var(--bg);border-left:4px solid var(--rose);padding:10px 12px;border-radius:0 10px 10px 0;font-size:.95rem}
+.tip.on{display:block}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:1.2rem;line-height:1}
+details[open] summary::after{content:"–"}
+details ol{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:.95rem}
+.care{background:var(--berry);color:#fff;border-radius:22px;padding:32px 24px;margin-bottom:32px}
+.care h2{font-family:'Bricolage Grotesque',sans-serif;font-size:1.9rem;margin:0 0 6px}
+.care>p{margin:0 0 18px;color:#F0CCDC}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{font:inherit;font-weight:600;padding:8px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
+.tab[aria-selected="true"]{background:#fff;color:var(--berry);border-color:#fff}
+.steps{display:none;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.steps.on{display:grid}
+.steps li{background:rgba(255,255,255,.1);border-radius:14px;padding:14px}
+.steps b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem}
+.steps span{font-size:.9rem;color:#F0CCDC}
+footer{padding:0 0 40px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <svg class="swatch" viewBox="0 0 400 400" aria-hidden="true">
+    <path d="M110 70C190 40 260 100 340 60" stroke="#D9577F"/>
+    <path d="M90 140C180 110 250 170 350 130" stroke="#D9A22B"/>
+    <path d="M110 210C190 180 260 240 340 200" stroke="#7C5CC4"/>
+    <path d="M90 280C180 250 250 310 350 270" stroke="#2A8C8A"/>
+    <path d="M110 350C190 320 260 380 340 340" stroke="#E5795A"/>
+  </svg>
+  <h1>The tools behind the look</h1>
+  <p class="lede">Five beauty accessories, what each one does, and how to pick and use it. Choose what you need most to see a tip on each.</p>
+</header>
+
+<section class="finder" aria-labelledby="f-h">
+  <h2 id="f-h">What best describes you?</h2>
+  <p>Choose one to get a tip on every accessory.</p>
+  <div class="chips" id="chips" role="group" aria-label="Your situation">
+    <button class="chip" data-k="begin" aria-pressed="false">Just starting out</button>
+    <button class="chip" data-k="daily" aria-pressed="false">Everyday makeup</button>
+    <button class="chip" data-k="travel" aria-pressed="false">Travelling a lot</button>
+    <button class="chip" data-k="pro" aria-pressed="false">Detailed, full-glam looks</button>
+  </div>
+</section>
+
+<main class="grid">
+
+<article class="card" data-id="brush">
+  <div class="top" style="background:var(--rose)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 6l-14 20"/><path d="M24 26c-4 1-8 5-8 10 0 4-2 6-4 8 6 2 14 0 16-8 1-4 0-8-4-10z"/><path d="M38 6c2-1 5 1 4 3z"/></svg>
+    <h3>Makeup brushes</h3>
+  </div>
+  <div class="body">
+    <p>Apply and blend powder, foundation, blush, and eyeshadow more evenly than fingers can.</p>
+    <span class="when">Wash weekly</span>
+    <p class="meta"><b>Look for:</b> dense, soft bristles that don’t shed. A starter set needs a foundation, powder, blush, and eyeshadow blending brush.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Pick the brush that matches the product: dense for cream, fluffy for powder.</li><li>Tap off extra product before touching your face.</li><li>Use light, sweeping motions and build up gradually.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="blender">
+  <div class="top" style="background:var(--peach)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 6c8 8 14 16 14 24a14 14 0 0 1-28 0c0-8 6-16 14-24z"/><path d="M20 34c1 3 3 5 6 5"/></svg>
+    <h3>Beauty blenders</h3>
+  </div>
+  <div class="body">
+    <p>Soft sponges that give foundation, concealer, and cream products a smooth, skin-like finish.</p>
+    <span class="when">Rinse after every use</span>
+    <p class="meta"><b>Look for:</b> latex-free, bouncy sponges that expand when damp. Replace every 1–3 months.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Dampen, then squeeze out the extra water until it’s just moist.</li><li>Dab product on with the rounded end.</li><li>Press and bounce, don’t drag. Use the pointed tip for under the eyes and around the nose.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="bag">
+  <div class="top" style="background:var(--violet)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20h36l-3 20a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4z"/><path d="M18 20v-4a8 8 0 0 1 16 0v4"/><path d="M22 30h8"/></svg>
+    <h3>Makeup bags</h3>
+  </div>
+  <div class="body">
+    <p>Keep products together, protected from spills, and easy to find.</p>
+    <span class="when">Wipe clean monthly</span>
+    <p class="meta"><b>Look for:</b> a wipe-clean lining, a sturdy zip, and compartments or a brush slot. Clear bags are handy for flights.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Group by type: face, eyes, lips, tools.</li><li>Keep liquids upright and lids tight.</li><li>Empty and wipe it down regularly, and toss expired products.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="curler">
+  <div class="top" style="background:var(--teal)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="38" r="6"/><circle cx="38" cy="38" r="6"/><path d="M18 34c4-14 12-20 22-24M34 34c-2-10-6-16-14-22"/><path d="M8 14c4 2 8 2 12 0"/></svg>
+    <h3>Eyelash curlers</h3>
+  </div>
+  <div class="body">
+    <p>Lift and curl lashes so eyes look more open and mascara holds the curve.</p>
+    <span class="when">Before mascara</span>
+    <p class="meta"><b>Look for:</b> a curve that fits your eye shape, and soft silicone pads. Replace the pad every few months.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Open the curler and place it at the base of your lashes, without pinching skin.</li><li>Squeeze gently for 5–10 seconds.</li><li>Move up to the middle and tips, squeezing briefly at each. Then apply mascara.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="mirror">
+  <div class="top" style="background:var(--gold);color:#3A1328">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#3A1328" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="21" r="14"/><path d="M19 17c2-3 5-4 8-3"/><path d="M26 35v11M19 46h14"/></svg>
+    <h3>Mirrors</h3>
+  </div>
+  <div class="body">
+    <p>Show your work clearly, so blending and placement are accurate.</p>
+    <span class="when">Use in natural or bright, even light</span>
+    <p class="meta"><b>Look for:</b> LED-lit mirrors with adjustable brightness. A 5x–10x magnifier is useful for brows and lashes.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Face a window or use an even light source in front of you.</li><li>Check your finish in daylight before heading out.</li><li>Use a magnifier only for detail work, then step back to see the full look.</li></ol></details>
+  </div>
+</article>
+
+</main>
+
+<section class="care" aria-labelledby="c-h">
+  <h2 id="c-h">Keep your tools clean</h2>
+  <p>Clean tools mean fewer breakouts and longer-lasting accessories.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-p="each">After each use</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="week">Weekly</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="month">Monthly</button>
+  </div>
+  <ol class="steps on" id="each">
+    <li><b>Beauty blender</b><span>Rinse with mild soap and squeeze dry</span></li>
+    <li><b>Eyelash curler</b><span>Wipe the pad and frame</span></li>
+  </ol>
+  <ol class="steps" id="week">
+    <li><b>Makeup brushes</b><span>Wash with gentle soap, reshape, dry flat</span></li>
+    <li><b>Mirrors</b><span>Wipe with a soft cloth</span></li>
+  </ol>
+  <ol class="steps" id="month">
+    <li><b>Makeup bag</b><span>Empty, wipe the lining, air dry</span></li>
+    <li><b>Replace as needed</b><span>Sponges every 1–3 months, curler pads every few months</span></li>
+  </ol>
+</section>
+
+<footer>General guidance only. Stop using any tool that irritates your skin or eyes, and see a doctor if irritation continues.</footer>
+</div>
+
+<script>
+const tips={
+ begin:{brush:"Start with 3–4 versatile brushes rather than a huge set.",blender:"One sponge is enough to begin with. Practice pressing, not rubbing.",bag:"A simple zip pouch with a wipe-clean lining is plenty.",curler:"Try a standard curler and keep a light touch.",mirror:"A good-sized mirror and daylight matter more than extras."},
+ daily:{brush:"A foundation brush and a fluffy powder brush cover most routines.",blender:"Keep two so one is always dry and ready.",bag:"A small bag with just your daily items is easy to grab.",curler:"Curl before mascara every morning for a quick eye lift.",mirror:"A small countertop mirror by a window works well."},
+ travel:{brush:"Choose a compact set with a protective case or roll.",blender:"Pack it in a ventilated case so it dries properly.",bag:"Look for a clear or waterproof bag with a sturdy zip.",curler:"Pick a folding or compact curler and keep it in a case.",mirror:"A foldable or LED travel mirror saves space and gives good light."},
+ pro:{brush:"Add detail brushes for brows, eyeshadow blending, and contour.",blender:"Use different sponges for base and concealer.",bag:"A larger bag with dividers or a brush holder keeps things organized.",curler:"Try a partial-curve curler for corners and short lashes.",mirror:"Use a lit mirror with magnification for precise work."}
+};
+const chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('.card');
+chips.forEach(c=>c.addEventListener('click',()=>{
+  const on=c.getAttribute('aria-pressed')==='true';
+  chips.forEach(x=>x.setAttribute('aria-pressed','false'));
+  cards.forEach(card=>{
+    const tip=card.querySelector('.tip');
+    if(on){tip.classList.remove('on');tip.textContent='';return}
+    tip.textContent=tips[c.dataset.k][card.dataset.id];tip.classList.add('on');
+  });
+  if(!on)c.setAttribute('aria-pressed','true');
+}));
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('.steps').forEach(s=>s.classList.toggle('on',s.id===t.dataset.p));
+}));
+</script>
+</body>
+</html>

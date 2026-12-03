@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skincare</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#EAF4F1;--surface:#FFFFFF;--ink:#10322E;--muted:#4F6A66;--line:#CFE2DD;
+  --deep:#0F4A44;--aqua:#2BA6A0;--coral:#E8705A;--sun:#E9B63A;--lilac:#7B6BC4;--leaf:#5E9A45;--blush:#C65A86;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1D1B;--surface:#14302D;--ink:#E8F4F1;--muted:#9DBBB6;--line:#25483F}}
+:root[data-theme="dark"]{--bg:#0C1D1B;--surface:#14302D;--ink:#E8F4F1;--muted:#9DBBB6;--line:#25483F}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.hero{padding:64px 0 40px;position:relative;overflow:hidden}
+h1{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(2.8rem,9vw,6rem);line-height:.95;letter-spacing:-.03em;margin:0 0 20px;max-width:11ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:52ch;margin:0 0 28px}
+.drops{position:absolute;right:0;top:0;width:min(440px,60%);height:100%;pointer-events:none}
+.drops circle{fill:none;stroke-width:3;transform-origin:center;transform-box:fill-box;animation:ring 1.6s ease-out both}
+.drops circle:nth-child(2){animation-delay:.25s}.drops circle:nth-child(3){animation-delay:.5s}.drops circle:nth-child(4){animation-delay:.75s}
+.drops .core{fill:var(--aqua);stroke:none;animation:ring 1s ease-out both}
+@keyframes ring{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.drops *{animation:none!important}}
+.finder{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:40px}
+.finder h2{font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem;margin:0 0 4px}
+.finder p{margin:0 0 14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:500;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--deep)}
+.chip[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.chip:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .top{height:96px;display:flex;align-items:center;padding:0 20px;gap:14px;color:#fff}
+.card .top svg{width:52px;height:52px;flex:none}
+.card h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.6rem;margin:0;letter-spacing:-.01em}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card p{margin:0}
+.meta{font-size:.92rem;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.when{align-self:flex-start;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.tip{display:none;background:var(--bg);border-left:4px solid var(--coral);padding:10px 12px;border-radius:0 10px 10px 0;font-size:.95rem}
+.tip.on{display:block}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:1.2rem;line-height:1}
+details[open] summary::after{content:"–"}
+details ol{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:.95rem}
+.routine{background:var(--deep);color:#fff;border-radius:22px;padding:32px 24px;margin-bottom:32px}
+.routine h2{font-family:'Bricolage Grotesque',sans-serif;font-size:1.9rem;margin:0 0 6px}
+.routine>p{margin:0 0 18px;color:#C8E6E1}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab{font:inherit;font-weight:600;padding:8px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
+.tab[aria-selected="true"]{background:#fff;color:var(--deep);border-color:#fff}
+.tab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.steps{display:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.steps.on{display:grid}
+.steps li{background:rgba(255,255,255,.1);border-radius:14px;padding:14px}
+.steps b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem}
+.steps span{font-size:.9rem;color:#C8E6E1}
+footer{padding:0 0 40px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <svg class="drops" viewBox="0 0 400 400" aria-hidden="true">
+    <circle cx="260" cy="200" r="150" stroke="#2BA6A0"/>
+    <circle cx="260" cy="200" r="112" stroke="#E8705A"/>
+    <circle cx="260" cy="200" r="75" stroke="#E9B63A"/>
+    <circle cx="260" cy="200" r="40" stroke="#7B6BC4"/>
+    <circle class="core" cx="260" cy="200" r="14"/>
+  </svg>
+  <h1>Skincare, one step at a time</h1>
+  <p class="lede">Six product types, what each one does, and how to use it. Pick your skin type to see what to focus on.</p>
+</header>
+
+<section class="finder" aria-labelledby="f-h">
+  <h2 id="f-h">What best describes your skin?</h2>
+  <p>Choose one to get a tip on every product type.</p>
+  <div class="chips" id="chips" role="group" aria-label="Skin type">
+    <button class="chip" data-k="dry" aria-pressed="false">Dry</button>
+    <button class="chip" data-k="oily" aria-pressed="false">Oily</button>
+    <button class="chip" data-k="combo" aria-pressed="false">Combination</button>
+    <button class="chip" data-k="sens" aria-pressed="false">Sensitive</button>
+    <button class="chip" data-k="acne" aria-pressed="false">Acne-prone</button>
+  </div>
+</section>
+
+<main class="grid">
+
+<article class="card" data-id="wash">
+  <div class="top" style="background:var(--aqua)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="20" width="22" height="26" rx="6"/><path d="M21 20v-6h10v6M26 14V8h8"/><circle cx="26" cy="33" r="3"/></svg>
+    <h3>Face wash</h3>
+  </div>
+  <div class="body">
+    <p>Removes dirt, oil, sweat, and pollution without stripping your skin.</p>
+    <span class="when">Morning and night</span>
+    <p class="meta"><b>Look for:</b> gel for oily skin, cream or milk for dry skin, fragrance-free if sensitive.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Wet your face with lukewarm water.</li><li>Massage a small amount for about 30 seconds.</li><li>Rinse well and pat dry with a clean towel.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="toner">
+  <div class="top" style="background:var(--lilac)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 46V22c0-3 2-5 5-5h8c3 0 5 2 5 5v24z"/><path d="M22 17v-5h8v5"/><path d="M24 10c0-3 4-3 4-6"/><path d="M22 32h8"/></svg>
+    <h3>Toners</h3>
+  </div>
+  <div class="body">
+    <p>A light liquid used after cleansing to rebalance skin and prep it for what comes next.</p>
+    <span class="when">Morning and night</span>
+    <p class="meta"><b>Look for:</b> alcohol-free formulas. Hydrating toners for dry skin, mild exfoliating ones for oily skin.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Apply to clean skin with your palms or a cotton pad.</li><li>Pat gently, don’t rub.</li><li>Follow with serum or moisturizer while skin is still damp.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="serum">
+  <div class="top" style="background:var(--coral)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="19" y="24" width="14" height="22" rx="4"/><path d="M23 24v-8h6v8M26 16V6h-6"/><path d="M26 31c-3 3-3 6 0 8 3-2 3-5 0-8z"/></svg>
+    <h3>Serums</h3>
+  </div>
+  <div class="body">
+    <p>Concentrated formulas that target one concern, such as dullness, dark spots, dryness, or breakouts.</p>
+    <span class="when">Usually morning, night, or both</span>
+    <p class="meta"><b>Look for:</b> vitamin C (brightening), hyaluronic acid (hydration), niacinamide (oil and pores), retinol (night, fine lines).</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Apply 2–3 drops to clean skin.</li><li>Start one new active at a time, a few nights a week.</li><li>Wait a minute, then moisturize.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="moist">
+  <div class="top" style="background:var(--leaf)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 32h32v8a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/><rect x="12" y="22" width="28" height="10" rx="3"/><path d="M26 12c-3 3-3 6 0 8 3-2 3-5 0-8z"/></svg>
+    <h3>Moisturizers</h3>
+  </div>
+  <div class="body">
+    <p>Holds water in the skin and supports its barrier so it stays soft and comfortable.</p>
+    <span class="when">Morning and night</span>
+    <p class="meta"><b>Look for:</b> gel-cream for oily skin, thicker cream for dry skin; ceramides, glycerin, or hyaluronic acid.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Apply to slightly damp skin after serum.</li><li>Use a pea to coin-sized amount for the face.</li><li>Include your neck, and use a richer layer at night if needed.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="sun">
+  <div class="top" style="background:var(--sun);color:#10322E">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#10322E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="26" r="9"/><path d="M26 6v6M26 40v6M6 26h6M40 26h6M12 12l4 4M36 36l4 4M40 12l-4 4M16 36l-4 4"/></svg>
+    <h3>Sunscreen</h3>
+  </div>
+  <div class="body">
+    <p>The most important daily step. It protects against sunburn, tanning, dark spots, and early ageing.</p>
+    <span class="when">Every morning, reapply every 2 hours outdoors</span>
+    <p class="meta"><b>Look for:</b> SPF 30 or higher, “broad spectrum” or PA+++ label. Mineral formulas suit sensitive skin.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Apply as the last skincare step in the morning.</li><li>Use about two finger-lengths for face and neck.</li><li>Reapply after sweating, swimming, or long sun exposure.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="mask">
+  <div class="top" style="background:var(--blush)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20c0-8 7-12 16-12s16 4 16 12v6c0 12-7 20-16 20s-16-8-16-20z"/><ellipse cx="19" cy="25" rx="4" ry="2.5"/><ellipse cx="33" cy="25" rx="4" ry="2.5"/><path d="M21 36c3 2 7 2 10 0"/></svg>
+    <h3>Face masks</h3>
+  </div>
+  <div class="body">
+    <p>A weekly treatment that hydrates, calms, or clears pores more intensely than daily products.</p>
+    <span class="when">1–2 times a week</span>
+    <p class="meta"><b>Look for:</b> clay for oily skin, sheet or cream masks for dry skin, soothing masks for sensitive skin.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Apply to clean, dry skin and avoid eyes and lips.</li><li>Leave for the time on the label, usually 10–15 minutes.</li><li>Rinse or remove, then moisturize.</li></ol></details>
+  </div>
+</article>
+
+</main>
+
+<section class="routine" aria-labelledby="r-h">
+  <h2 id="r-h">A simple daily routine</h2>
+  <p>Light layers, thinnest to thickest.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-p="am">Morning</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="pm">Night</button>
+  </div>
+  <ol class="steps on" id="am">
+    <li><b>Face wash</b><span>Or just water if skin is dry</span></li>
+    <li><b>Toner</b><span>Optional</span></li>
+    <li><b>Serum</b><span>Vitamin C or hydrating</span></li>
+    <li><b>Moisturizer</b><span>Light layer</span></li>
+    <li><b>Sunscreen</b><span>Always last</span></li>
+  </ol>
+  <ol class="steps" id="pm">
+    <li><b>Face wash</b><span>Removes sunscreen and dirt</span></li>
+    <li><b>Toner</b><span>Optional</span></li>
+    <li><b>Serum</b><span>Treatment or retinol</span></li>
+    <li><b>Moisturizer</b><span>Slightly richer</span></li>
+    <li><b>Face mask</b><span>1–2 nights a week</span></li>
+  </ol>
+</section>
+
+<footer>General guidance only. Patch-test new products on your inner arm first. For severe acne, rashes, or changing moles, see a dermatologist.</footer>
+</div>
+
+<script>
+const tips={
+ dry:{wash:"Choose a creamy, non-foaming cleanser and avoid hot water.",toner:"Pick a hydrating, alcohol-free toner.",serum:"Hyaluronic acid or glycerin serums help most.",moist:"Use a rich cream with ceramides, morning and night.",sun:"Cream or hydrating sunscreen feels best.",mask:"A hydrating cream or sheet mask once a week."},
+ oily:{wash:"A gel cleanser works well. Wash twice a day, not more.",toner:"A mild exfoliating or balancing toner can help.",serum:"Niacinamide helps with oil and pores.",moist:"Don’t skip it. Pick an oil-free gel moisturizer.",sun:"Choose a gel or matte-finish sunscreen.",mask:"A clay mask once or twice a week."},
+ combo:{wash:"Use a gentle gel or foam cleanser.",toner:"A balancing toner, mainly on the oily zones.",serum:"Niacinamide or hyaluronic acid both work well.",moist:"A light lotion or gel-cream for the whole face.",sun:"A lightweight, non-greasy formula.",mask:"Clay on the T-zone, hydrating mask on the cheeks."},
+ sens:{wash:"Fragrance-free, soap-free cleanser. Lukewarm water only.",toner:"Skip it, or use a very simple soothing one.",serum:"Introduce one product at a time and patch-test first.",moist:"Look for ceramides and short ingredient lists.",sun:"Mineral sunscreen (zinc oxide or titanium dioxide) is often gentler.",mask:"A soothing mask no more than once a week."},
+ acne:{wash:"Gentle cleanser; salicylic acid versions can help.",toner:"Avoid harsh, drying or alcohol-heavy toners.",serum:"Niacinamide or salicylic acid. Add slowly.",moist:"Use a non-comedogenic, oil-free moisturizer.",sun:"Pick “non-comedogenic” sunscreen. Skipping it worsens marks.",mask:"A clay mask once a week. Don’t pick or over-scrub."}
+};
+const chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('.card');
+chips.forEach(c=>c.addEventListener('click',()=>{
+  const on=c.getAttribute('aria-pressed')==='true';
+  chips.forEach(x=>x.setAttribute('aria-pressed','false'));
+  cards.forEach(card=>{
+    const tip=card.querySelector('.tip');
+    if(on){tip.classList.remove('on');tip.textContent='';return}
+    tip.textContent=tips[c.dataset.k][card.dataset.id];tip.classList.add('on');
+  });
+  if(!on)c.setAttribute('aria-pressed','true');
+}));
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('.steps').forEach(s=>s.classList.toggle('on',s.id===t.dataset.p));
+}));
+</script>
+</body>
+</html>

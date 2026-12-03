@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nail Studio | ELCO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1a24;--blush:#f6e9e4;--ivory:#fffaf7;--rose:#b76e79;--gold:#c9a36a;--line:#e8d6d0;--muted:#7a6670}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;border-bottom:1px solid var(--line)}
+.logo{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;letter-spacing:.12em;color:var(--ink);text-decoration:none}
+header a.back{color:var(--rose);text-decoration:none;font-weight:500;font-size:.95rem}
+header a.back:hover{text-decoration:underline}
+.intro{max-width:1150px;margin:0 auto;padding:44px 6vw 20px}
+.intro h1{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.15}
+.intro p{color:var(--muted);margin-top:10px;max-width:56ch}
+.studio{max-width:1150px;margin:0 auto;padding:10px 6vw 70px;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:start}
+.stage{position:sticky;top:16px;border-radius:30px;background:radial-gradient(ellipse at 50% 35%,#fbefea 0%,#efd7cf 100%);padding:18px;border:1px solid var(--line)}
+.stage svg{display:block;width:100%;height:auto}
+.hint{text-align:center;font-size:.85rem;color:var(--muted);padding:4px 0 2px}
+.panel{display:flex;flex-direction:column;gap:22px}
+.group h3{font-family:'Playfair Display',serif;font-weight:600;font-size:1.15rem;margin-bottom:9px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.seg button{font:inherit;font-size:.88rem;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip:hover,.seg button:hover{border-color:var(--rose)}
+.chip.on,.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.sw{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:transform .15s}
+.sw button:hover{transform:scale(1.1)}
+.sw button.on{box-shadow:0 0 0 2.5px var(--rose)}
+.custom{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
+input[type=color]{width:34px;height:34px;border:none;border-radius:50%;padding:0;background:none;cursor:pointer}
+.shadename{font-size:.9rem;color:var(--muted);margin-top:8px}
+.shadename b{color:var(--ink);font-weight:500}
+.tog{display:flex;align-items:center;gap:9px;font-size:.92rem;cursor:pointer}
+.tog input{width:17px;height:17px;accent-color:var(--rose)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:6px}
+.btn{font:inherit;font-weight:500;padding:12px 26px;border-radius:999px;border:1px solid var(--ink);cursor:pointer;text-decoration:none;font-size:.95rem;transition:background .15s,color .15s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--rose);border-color:var(--rose)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--blush)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:860px){.studio{grid-template-columns:1fr}.stage{position:static}}
+</style>
+</head>
+<body>
+
+<header>
+    <a class="logo" href="../elco_contact/index.html">ELCO</a>
+    <a class="back" href="nail.html">Back to nail collection</a>
+</header>
+
+<section class="intro">
+    <h1>Design your nails before you buy</h1>
+    <p>Choose a shade, finish and shape. Click any nail on the hand to style it on its own, or turn on “all fingers” to change them together.</p>
+</section>
+
+<main class="studio">
+
+    <div class="stage">
+        <div id="hand"></div>
+        <p class="hint">Click a nail to select it</p>
+    </div>
+
+    <div class="panel">
+
+        <div class="group">
+            <h3>Finger</h3>
+            <div class="row" id="fingers"></div>
+            <label class="tog" style="margin-top:10px"><input type="checkbox" id="all"> Style all fingers together</label>
+        </div>
+
+        <div class="group">
+            <h3>Shade</h3>
+            <div class="sw" id="shades"></div>
+            <div class="custom" style="margin-top:10px">
+                <input type="color" id="custom" value="#9b111e" aria-label="Custom colour"> Pick your own colour
+            </div>
+            <p class="shadename" id="shadename"></p>
+        </div>
+
+        <div class="group">
+            <h3>Finish</h3>
+            <div class="seg" id="finish"></div>
+        </div>
+
+        <div class="group">
+            <h3>Pattern</h3>
+            <div class="seg" id="pattern"></div>
+            <div class="custom" style="margin-top:10px">
+                <input type="color" id="color2" value="#f5f0ea" aria-label="Tip or blend colour"> Tip / blend colour
+            </div>
+        </div>
+
+        <div class="group">
+            <h3>Shape</h3>
+            <div class="seg" id="shape"></div>
+        </div>
+
+        <div class="group">
+            <h3>Skin tone</h3>
+            <div class="sw" id="skins"></div>
+        </div>
+
+        <div class="actions">
+            <button class="btn primary" id="download">Download design</button>
+            <button class="btn ghost" id="reset">Start over</button>
+            <a class="btn ghost" href="nail.html#collection">Shop shades</a>
+        </div>
+
+    </div>
+</main>
+
+<script>
+/* ---------- DATA ---------- */
+const SHADES = [
+  ["Ruby Velvet","#9b111e"],["Nude Elegance","#e3bfa8"],["Cherry Blossom","#f4a6b8"],
+  ["Purple Luxury","#6a2c91"],["Mirror Chrome","#c9ced6"],["Rose Gold","#d9a48f"],
+  ["Midnight Blue","#1b2a5c"],["Velvet Black","#17141a"],["Emerald Green","#0f6b4f"],
+  ["Lavender Dream","#b9a3e3"],["Peach Nude","#f2b99b"],["Pearl White","#f5f0ea"],
+  ["Champagne","#e8d3a2"],["Sunset Orange","#f26b2d"],["Barbie Pink","#e8509a"],
+  ["Mocha Brown","#6b4a3a"],["Wine Red","#6d1230"]
+];
+const SKINS = ["#f6d9c6","#efc3a2","#d9a47d","#b97c56","#8a5a3b","#5e3a26"];
+const FING = [
+  {n:"Thumb", bx:100,by:410,a:-35,len:175,w:62},
+  {n:"Index", bx:125,by:370,a:0,  len:250,w:58},
+  {n:"Middle",bx:195,by:370,a:0,  len:285,w:60},
+  {n:"Ring",  bx:265,by:370,a:0,  len:255,w:56},
+  {n:"Pinky", bx:327,by:370,a:0,  len:195,w:48}
+];
+const FINISH  = [["Gloss","gloss"],["Matte","matte"],["Chrome","chrome"],["Glitter","glitter"]];
+const PATTERN = [["Solid","solid"],["French tip","french"],["Ombré","ombre"]];
+const SHAPE   = [["Almond","almond"],["Oval","oval"],["Square","square"],["Coffin","coffin"]];
+
+const newFinger = () => ({c:"#9b111e", c2:"#f5f0ea", f:"gloss", p:"solid"});
+let S;
+function resetState(){
+  S = {shape:"almond", skin:SKINS[1], sel:1, all:false, fingers:FING.map(newFinger)};
+}
+resetState();
+
+/* ---------- HELPERS ---------- */
+// lighten (+) or darken (-) a hex colour
+function shade(hex, amt){
+  const n = parseInt(hex.slice(1), 16);
+  const c = v => Math.max(0, Math.min(255, v + amt));
+  const r = c(n >> 16), g = c((n >> 8) & 255), b = c(n & 255);
+  return "#" + [r,g,b].map(v => v.toString(16).padStart(2,"0")).join("");
+}
+// small seeded random so glitter doesn't jump around on every redraw
+function rng(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+const shadeName = hex => (SHADES.find(s => s[1].toLowerCase() === hex.toLowerCase()) || [null])[0];
+
+// nail outline: origin = centre of the cuticle, nail grows upward (negative y)
+function nailPath(shape, hw, nh){
+  const cut = ` L ${hw},0 Q 0,10 ${-hw},0 Z`;
+  switch(shape){
+    case "square":
+      return `M ${-hw},0 L ${-hw},${-nh+8} Q ${-hw},${-nh} ${-hw+8},${-nh} L ${hw-8},${-nh} Q ${hw},${-nh} ${hw},${-nh+8}` + cut;
+    case "oval":
+      return `M ${-hw},0 L ${-hw},${-nh*.55} Q ${-hw},${-nh} 0,${-nh} Q ${hw},${-nh} ${hw},${-nh*.55}` + cut;
+    case "coffin":
+      return `M ${-hw},0 L ${-hw},${-nh*.5} L ${-hw*.55},${-nh} L ${hw*.55},${-nh} L ${hw},${-nh*.5}` + cut;
+    default: // almond
+      return `M ${-hw},0 L ${-hw},${-nh*.4} Q ${-hw*.8},${-nh*.85} 0,${-nh-8} Q ${hw*.8},${-nh*.85} ${hw},${-nh*.4}` + cut;
+  }
+}
+
+/* ---------- DRAW ---------- */
+function nailSVG(i, exp){
+  const F = FING[i], f = S.fingers[i];
+  const hw = F.w * .37;
+  const nh = F.w * (S.shape === "almond" || S.shape === "coffin" ? 1.12 : 1);
+  const d  = nailPath(S.shape, hw, nh);
+  const cy = -F.len + F.w * 1.05 + 14;
+  const bx = -hw - 2, by = -nh - 14, bw = hw * 2 + 4, bh = nh + 30;
+
+  // 1. base colour (flat, ombre gradient or chrome gradient)
+  let defs = "", base = f.c;
+  if (f.p === "ombre"){
+    defs += `<linearGradient id="o${i}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${f.c}"/><stop offset="1" stop-color="${f.c2}"/></linearGradient>`;
+    base = `url(#o${i})`;
+  } else if (f.f === "chrome"){
+    defs += `<linearGradient id="m${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(f.c,70)}"/><stop offset=".35" stop-color="${shade(f.c,-15)}"/><stop offset=".6" stop-color="${shade(f.c,95)}"/><stop offset="1" stop-color="${shade(f.c,-40)}"/></linearGradient>`;
+    base = `url(#m${i})`;
+  }
+  let g = `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="${base}"/>`;
+
+  // 2. pattern
+  if (f.p === "french"){
+    g += `<path d="M ${bx},${by} L ${bx+bw},${by} L ${bx+bw},${-nh*.68} Q 0,${-nh*.45} ${bx},${-nh*.68} Z" fill="${f.c2}"/>`;
+  }
+
+  // 3. finish
+  const streak = op => `<path d="M ${-hw*.55},${-nh*.8} Q ${-hw*.62},${-nh*.4} ${-hw*.45},${-nh*.12}" stroke="#fff" stroke-opacity="${op}" stroke-width="${hw*.16}" fill="none" stroke-linecap="round"/>`;
+  if (f.f === "gloss")   g += streak(.55) + `<ellipse cx="${hw*.35}" cy="${-nh*.7}" rx="${hw*.12}" ry="${nh*.1}" fill="#fff" opacity=".25"/>`;
+  if (f.f === "chrome")  g += streak(.75);
+  if (f.f === "matte")   g += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="#8a7b7b" opacity=".14"/>`;
+  if (f.f === "glitter"){
+    const r = rng(i * 97 + 13);
+    for (let k = 0; k < 34; k++){
+      const cx = (r() - .5) * hw * 2, cyy = -r() * nh, rad = .8 + r() * 1.9;
+      const col = ["#fff","#ffe9b0",shade(f.c,90)][k % 3];
+      g += `<circle cx="${cx.toFixed(1)}" cy="${cyy.toFixed(1)}" r="${rad.toFixed(1)}" fill="${col}" opacity=".9"/>`;
+    }
+    g += streak(.3);
+  }
+
+  const ring = (!exp && i === S.sel)
+    ? `<path d="${d}" transform="scale(1.14)" fill="none" stroke="#b76e79" stroke-width="3" stroke-dasharray="5 4"/>` : "";
+
+  return `<g transform="translate(0,${cy})">
+    <defs><clipPath id="c${i}"><path d="${d}"/></clipPath>${defs}</defs>
+    <g clip-path="url(#c${i})">${g}</g>
+    <path d="${d}" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="1"/>${ring}</g>`;
+}
+
+function svgMarkup(exp){
+  let out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 40 500 430" ${exp ? 'width="1000" height="860"' : ''}>
+  <defs><linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="${shade(S.skin,16)}"/><stop offset="1" stop-color="${shade(S.skin,-14)}"/></linearGradient></defs>
+  <rect x="82" y="330" width="285" height="200" rx="50" fill="url(#skin)" stroke="rgba(110,60,50,.22)" stroke-width="1.5"/>`;
+  [1,2,3,4,0].forEach(i => {
+    const F = FING[i];
+    out += `<g data-i="${i}" style="cursor:pointer" transform="translate(${F.bx},${F.by}) rotate(${F.a})">
+      <rect x="${-F.w/2}" y="${-F.len}" width="${F.w}" height="${F.len + 40}" rx="${F.w/2}" fill="url(#skin)" stroke="rgba(110,60,50,.22)" stroke-width="1.5"/>
+      ${nailSVG(i, exp)}</g>`;
+  });
+  return out + "</svg>";
+}
+
+/* ---------- UI ---------- */
+const $ = id => document.getElementById(id);
+
+function seg(id, items, key){
+  $(id).innerHTML = items.map(([l,v]) => `<button data-v="${v}">${l}</button>`).join("");
+  $(id).onclick = e => { const b = e.target.closest("button"); if (b) set(key, b.dataset.v); };
+}
+
+// change a property on the selected finger (or all fingers)
+function set(key, val){
+  if (key === "shape") S.shape = val;
+  else if (key === "skin") S.skin = val;
+  else (S.all ? S.fingers : [S.fingers[S.sel]]).forEach(f => f[key] = val);
+  sync();
+}
+
+function sync(){
+  $("hand").innerHTML = svgMarkup(false);
+  const cur = S.fingers[S.sel];
+  [...$("fingers").children].forEach((b,i) => b.classList.toggle("on", i === S.sel));
+  [...$("shades").children].forEach(b => b.classList.toggle("on", b.dataset.v.toLowerCase() === cur.c.toLowerCase()));
+  [...$("skins").children].forEach(b => b.classList.toggle("on", b.dataset.v === S.skin));
+  [["finish",cur.f],["pattern",cur.p],["shape",S.shape]].forEach(([id,v]) =>
+    [...$(id).children].forEach(b => b.classList.toggle("on", b.dataset.v === v)));
+  $("custom").value = cur.c;
+  $("color2").value = cur.c2;
+  const name = shadeName(cur.c);
+  $("shadename").innerHTML = `${FING[S.sel].n} nail: <b>${name || "Custom colour"}</b>`;
+}
+
+function build(){
+  $("fingers").innerHTML = FING.map((f,i) => `<button class="chip" data-i="${i}">${f.n}</button>`).join("");
+  $("fingers").onclick = e => { const b = e.target.closest("button"); if (b){ S.sel = +b.dataset.i; sync(); } };
+
+  $("shades").innerHTML = SHADES.map(([n,h]) => `<button data-v="${h}" title="${n}" aria-label="${n}" style="background:${h}"></button>`).join("");
+  $("shades").onclick = e => { const b = e.target.closest("button"); if (b) set("c", b.dataset.v); };
+
+  $("skins").innerHTML = SKINS.map(h => `<button data-v="${h}" aria-label="Skin tone" style="background:${h}"></button>`).join("");
+  $("skins").onclick = e => { const b = e.target.closest("button"); if (b) set("skin", b.dataset.v); };
+
+  seg("finish", FINISH, "f");
+  seg("pattern", PATTERN, "p");
+  seg("shape", SHAPE, "shape");
+
+  $("custom").oninput = e => set("c", e.target.value);
+  $("color2").oninput = e => set("c2", e.target.value);
+  $("all").onchange   = e => { S.all = e.target.checked; };
+
+  // click a nail / finger on the hand to select it
+  $("hand").onclick = e => {
+    const g = e.target.closest("[data-i]");
+    if (g){ S.sel = +g.dataset.i; sync(); }
+  };
+
+  $("reset").onclick = () => { resetState(); $("all").checked = false; sync(); };
+
+  // export: SVG -> image -> canvas -> PNG
+  $("download").onclick = () => {
+    const url = URL.createObjectURL(new Blob([svgMarkup(true)], {type:"image/svg+xml"}));
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement("canvas");
+      cv.width = 1000; cv.height = 860;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = "#f6e9e4"; ctx.fillRect(0,0,1000,860);
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      const a = document.createElement("a");
+      a.download = "elco-nail-design.png";
+      a.href = cv.toDataURL("image/png");
+      a.click();
+    };
+    img.src = url;
+  };
+}
+
+build();
+sync();
+</script>
+</body>
+</html>

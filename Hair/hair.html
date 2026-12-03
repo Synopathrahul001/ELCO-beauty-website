@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ELCO | Hair Care</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#FBF8F7;--surface:#FFFFFF;--ink:#151515;--muted:#666062;--line:#EADFE2;--berry:#B5395F;--tint:#F6EDEF;
+  --dark:#262626;--foot:#121212;--star:#FFC800;--artbg:#FFFFFF;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 100px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:60}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* header */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--surface);box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:92px;flex-wrap:wrap}
+.logo{font-weight:600;font-size:2.4rem;letter-spacing:.2em;line-height:1}
+.links{display:flex;gap:clamp(18px,3vw,50px);flex-wrap:wrap}
+.links a{font-size:1.02rem;letter-spacing:.12em;padding:6px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a[aria-current="page"]{border-color:var(--berry);color:var(--berry)}
+.icons{display:flex;align-items:center;gap:22px}
+.icons button{background:none;border:0;color:var(--ink);cursor:pointer;padding:4px;position:relative;display:grid;place-items:center}
+.icons svg{width:26px;height:26px;fill:currentColor}
+.badge{position:absolute;top:-6px;right:-8px;background:#D8173F;color:#fff;font-size:.72rem;font-weight:600;min-width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+
+/* hero */
+.hero{padding:34px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.eyebrow{font-family:'Cormorant Garamond',serif;color:var(--berry);font-size:1.35rem;letter-spacing:.22em;margin:0 0 20px}
+h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.8rem,6.2vw,5rem);line-height:1.12;margin:0 0 26px}
+h1 em{font-style:normal;color:var(--berry)}
+.hero p.sub{font-size:1.2rem;color:var(--muted);max-width:30em;margin:0 0 36px}
+.btns{display:flex;gap:18px;flex-wrap:wrap}
+.btn{font-size:1.1rem;font-weight:500;padding:16px 42px;border-radius:999px;border:2px solid var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--berry);border-color:var(--berry);color:#fff}
+.heroimg{border-radius:32px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.14);aspect-ratio:4/5;max-height:620px;width:100%;background:#C42B36}
+.heroimg img,.heroimg svg{width:100%;height:100%;display:block;object-fit:cover}
+
+/* products */
+.shop{padding:50px 0 80px;background:#fff}
+.shop h2,.news h2,.try h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.2rem,4vw,3.2rem);margin:0 0 6px;text-align:center}
+.shop .count{text-align:center;color:var(--muted);margin:0 0 24px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:42px}
+.f{font-size:.95rem;padding:9px 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:all .15s}
+.f:hover{border-color:var(--berry)}
+.f[aria-pressed="true"]{background:var(--berry);border-color:var(--berry);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px}
+.card{background:var(--surface);border-radius:26px;padding:0 0 28px;box-shadow:0 8px 30px rgba(0,0,0,.07);text-align:center;position:relative;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+@media (prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}html{scroll-behavior:auto}}
+.card .art{height:290px;background:var(--artbg);border-radius:26px 26px 0 0;display:grid;place-items:center;overflow:hidden}
+.card .art svg{width:78%;height:88%}
+.card .art img{width:100%;height:100%;object-fit:cover}
+.cat{font-size:.78rem;color:var(--muted);letter-spacing:.08em;margin:18px 0 0}
+.card h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.75rem;line-height:1.2;margin:2px 18px 6px}
+.stars{color:var(--star);letter-spacing:.14em;font-size:1.1rem}
+.price{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.7rem;color:var(--berry);margin-top:6px}
+.heart{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:0;background:var(--surface);box-shadow:0 3px 10px rgba(0,0,0,.14);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.heart svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.heart[aria-pressed="true"]{color:var(--berry)}
+.heart[aria-pressed="true"] svg{fill:currentColor}
+
+/* newsletter + footer */
+.news{background:var(--dark);color:#fff;padding:80px 0 90px;text-align:center}
+.news h2{color:#fff}
+.news p{margin:0 0 34px;font-size:1.15rem;color:#DDD}
+.sub-form{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.sub-form input{width:min(520px,100%);padding:20px 26px;border-radius:999px;border:0;font:inherit;font-size:1.05rem;color:#151515;background:#fff}
+.sub-form button{padding:0 40px;min-height:62px;border-radius:999px;border:0;background:var(--berry);color:#fff;font-size:1.05rem;cursor:pointer}
+.sub-form button:hover{filter:brightness(1.12)}
+.msg{min-height:1.6em;margin-top:18px;color:#F0B6C8}
+footer{background:var(--foot);color:#fff;padding:70px 0 0}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:40px;padding-bottom:60px}
+.fgrid h4,.flogo{font-family:'Cormorant Garamond',serif;font-weight:500;margin:0 0 20px}
+.flogo{font-size:2.6rem;line-height:1.1}
+.fgrid h4{font-size:2rem}
+.fgrid p{color:#CFCFCF;font-size:1.1rem;max-width:26em;margin:0}
+.fgrid li{list-style:none;margin:0 0 14px}
+.fgrid ul{padding:0;margin:0}
+.fgrid li a{color:#CFCFCF;font-size:1.1rem}
+.fgrid li a:hover{color:#fff}
+.social{display:flex;gap:14px;flex-wrap:wrap}
+.social a{width:56px;height:56px;border-radius:50%;background:#2A2A2A;display:grid;place-items:center}
+.social a:hover{background:var(--berry)}
+.social svg{width:24px;height:24px;fill:#fff}
+.copy{border-top:1px solid #2A2A2A;text-align:center;color:#999;padding:24px 0;font-size:.98rem}
+
+@media (max-width:900px){
+  .hero .wrap,.tryrow{grid-template-columns:1fr}
+  .heroimg{aspect-ratio:1/1}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .nav .wrap{justify-content:center}
+  .links{justify-content:center;order:3;width:100%;padding-bottom:12px;gap:16px}
+  .tryrow{padding:24px}
+}
+@media (max-width:520px){.fgrid{grid-template-columns:1fr}.wrap{padding:0 18px}.logo{font-size:2rem}}
+
+/* add to cart + toast */
+.add{margin-top:16px;padding:12px 34px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-size:.98rem;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s}
+.add:hover{background:var(--berry);border-color:var(--berry);color:#fff}
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:16px 28px;border-radius:999px;box-shadow:0 12px 34px rgba(0,0,0,.3);display:flex;align-items:center;gap:12px;font-size:1rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .tick{width:26px;height:26px;border-radius:50%;background:#2E9E5B;display:grid;place-items:center;flex:none;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body id="top">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="ELCO home">ELCO</a>
+    <nav class="links" aria-label="Main">
+            <a href="../elco_contact/index.html">Home</a>
+
+
+           <a href="../Face/face.html">Face</a>
+
+            <a href="../Eyes/eye.html">Eyes</a>
+
+
+            <a href="../elco_lips_v2/lips.html">Lips</a>
+
+            <a href="../Nails_Design/nail.html">Nails</a>
+
+            <a href="../Hair/hair.html" class="active">Hair</a>
+            <a href="../Accessories/accessories.html" >Accessories</a>
+            <a href="../Tips/tips.html">Tips</a>
+
+
+
+            <a href="../elco_contact/contact.html">Contact</a>
+
+
+
+
+
+      
+
+
+
+
+
+
+
+
+    </nav>
+
+    <div class="icons">
+      <button aria-label="Search"><svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.3 4.3-1.4 1.4-4.3-4.3A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg></button>
+      <button aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.4-8-11a4.8 4.8 0 0 1 8-3.5A4.8 4.8 0 0 1 20 10c0 5.600-8 11-8 11z"/></svg><span class="badge" id="wcount">0</span></button>
+      <button aria-label="Account"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 0 1 6.100 13.200A7 7 0 0 0 12 14a7 7 0 0 0-6.100 3.200A8 8 0 0 1 12 4zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></button>
+      <button aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M7 8V7a5 5 0 0 1 10 0v1h3l1 14H3L4 8zm2 0h6V7a3 3 0 0 0-6 0z"/></svg><span class="badge" id="ccount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Luxury Hair Collection</p>
+      <h1>Beauty Begins <em>With Healthy Hair</em></h1>
+      <p class="sub">Discover luxurious shampoos, conditioners, oils, serums, masks and styling products inspired by international beauty brands.</p>
+      <div class="btns">
+        <a class="btn solid" href="#shop">Shop Collection</a>
+        <a class="btn line" href="#newsletter">Get Hair Tips</a>
+      </div>
+    </div>
+    <!-- To use a real photo, replace the <svg> below with: <img src="images/hair-hero.jpg" alt="Model with healthy shiny hair"> -->
+    <div class="heroimg" role="img" aria-label="Illustration of flowing hair with a hair care bottle">
+      <img src="main-image.jpg">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9E2D52"/><stop offset="1" stop-color="#D4627F"/></linearGradient></defs>
+        <rect width="400" height="500" fill="url(#g)"/>
+        <g fill="none" stroke="#fff" stroke-linecap="round">
+          <path d="M-20 80C80 20 140 160 230 110S360 40 430 100" stroke-width="3" opacity=".35"/>
+          <path d="M-20 130C90 70 150 210 240 160S370 90 430 150" stroke-width="3" opacity=".3"/>
+          <path d="M-20 180C100 120 160 260 250 210S380 140 430 200" stroke-width="3" opacity=".25"/>
+          <path d="M-20 230C110 170 170 310 260 260S390 190 430 250" stroke-width="3" opacity=".2"/>
+          <path d="M-20 280C120 220 180 360 270 310S400 240 430 300" stroke-width="3" opacity=".15"/>
+        </g>
+        <ellipse cx="200" cy="445" rx="90" ry="12" fill="#000" opacity=".2"/>
+        <rect x="150" y="190" width="100" height="250" rx="26" fill="#FBF3EE"/>
+        <rect x="178" y="150" width="44" height="46" rx="8" fill="#1B1B1B"/>
+        <rect x="165" y="260" width="70" height="100" rx="8" fill="#B5395F"/>
+        <path d="M200 280c-12 14-12 28 0 36 12-8 12-22 0-36z" fill="#FBF3EE"/>
+        <rect x="178" y="330" width="44" height="3" fill="#FBF3EE" opacity=".7"/>
+        <rect x="184" y="340" width="32" height="3" fill="#FBF3EE" opacity=".5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <h2>Our Hair Care Collection</h2>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="news" id="newsletter">
+  <div class="wrap">
+    <h2>Join The ELCO Diamond Club</h2>
+    <p>Get exclusive offers, early access and luxury beauty tips.</p>
+    <form class="sub-form" id="sub" novalidate>
+      <input type="email" id="email" placeholder="Enter your email" aria-label="Email address" autocomplete="email">
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="flogo">ELCO BEAUTY</div><p>Luxury hair care inspired by international beauty brands. Premium formulas crafted for elegance and confidence.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="../Face/face.html">Face</a></li><li><a href="../Eyes/eyes.html">Eyes</a></li><li><a href="../elco_lips_v2/lips.html">Lips</a></li><li><a href="../Nail-Design/nail.html">Nails</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="../elco_contact/contact.html">Contact</a></li><li><a href="../elco_shipping/shipping.html">Shipping</a></li><li><a href="../elco_returns/returns.html">Returns</a></li><li><a href="../elco_privacy/privacy.html">Privacy Policy</a></li></ul></div>
+      <div><h4>Follow Us</h4>
+        <div class="social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM17.500 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.500c0-.700.200-1.100 1.200-1.100H17V2.200C16.600 2.100 15.600 2 14.500 2 12 2 10.300 3.500 10.300 6.200V8H7.500v3.500h2.800V22H14V11.500h2.700L17.200 8z"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.800 3h3L14.200 10.500 22 21h-6.100l-4.800-6.300L5.600 21h-3l7-8L2.200 3h6.200l4.300 5.700zm-1 16.200h1.700L7.300 4.700H5.500z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg></a>
+          <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.600 19.300c-.1-.8-.2-2 0-2.900l1.200-5s-.3-.6-.3-1.500c0-1.400.8-2.400 1.800-2.400.8 0 1.200.6 1.200 1.400 0 .8-.5 2.100-.8 3.200-.2 1 .5 1.800 1.500 1.800 1.800 0 3.200-1.900 3.200-4.600 0-2.400-1.700-4.100-4.200-4.100-2.900 0-4.600 2.200-4.600 4.400 0 .9.300 1.800.8 2.300.1.100.1.200.1.300l-.3 1.200c0 .2-.2.200-.4.100-1.300-.6-2.100-2.500-2.100-4 0-3.300 2.400-6.300 6.900-6.300 3.600 0 6.400 2.600 6.400 6 0 3.600-2.300 6.500-5.400 6.500-1 0-2-.5-2.300-1.200l-.6 2.400c-.2.900-.8 2-1.300 2.700A10 10 0 1 0 12 2z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="copy">© 2026 ELCO Beauty. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="tick" aria-hidden="true">✓</span><span id="toastMsg"></span></div>
+
+<script>
+/* Categories shown as filter buttons */
+const cats={shampoo:"Shampoo",conditioner:"Conditioner",oil:"Hair Oil",serum:"Hair Serum",mask:"Hair Masks",styling:"Hair Styling Products"};
+
+/* [category, name, price, bottle colour, optional photo URL]
+   Put your own product photo path in the 5th slot (e.g. "images/silk-shampoo.png");
+   leave it "" to use the built-in illustration. */
+const P=[
+["shampoo","Silk Repair Shampoo",699,"#B5395F","dek_1.jpg"],["shampoo","Fresh Scalp Shampoo",599,"#3E8E8A","dek_2.jpg"],
+["conditioner","Velvet Smooth Conditioner",749,"#8E5BB5","dek_3.jpg"],["conditioner","Deep Moisture Conditioner",799,"#D07A4F","dek_4.jpg"],
+["oil","Argan Gold Hair Oil",899,"#C99A2B","dek_5.jpg"],["oil","Coconut Almond Oil",499,"#6E9A4E","dek_6.jpg"],
+["serum","Frizz Control Serum",999,"#B5395F","dek_7.jpg"],["serum","Shine Glow Serum",1099,"#4F7FC2","dek_8.jpg"],
+["mask","Intense Repair Mask",1199,"#7A2E4E","dek_9.jpg"],["mask","Hydra Silk Mask",1099,"#3E8E8A","dek_10.jpg"],
+["styling","Texture Spray",799,"#8E5BB5","dek_11.jpg"],["styling","Smooth Hold Cream",649,"#D07A4F","dek12.jpg"]];
+
+function art(t,c){
+  const k="#1B1B1B",w="#FBF3EE",sh='<ellipse cx="100" cy="206" rx="52" ry="7" fill="#000" opacity=".12"/>';
+  const lab=(x,y,wd,h)=>`<rect x="${x}" y="${y}" width="${wd}" height="${h}" rx="5" fill="${w}" opacity=".9"/>`;
+  const s={
+    shampoo:`<rect x="70" y="70" width="60" height="132" rx="16" fill="${c}"/><rect x="88" y="46" width="24" height="26" rx="5" fill="${k}"/>${lab(78,118,44,40)}`,
+    conditioner:`<path d="M66 202h68l-6-138H72z" fill="${c}"/><rect x="72" y="44" width="56" height="24" rx="5" fill="${k}"/>${lab(80,110,40,44)}`,
+    oil:`<rect x="68" y="88" width="64" height="114" rx="20" fill="${c}"/><rect x="92" y="54" width="16" height="36" fill="${k}"/><ellipse cx="100" cy="50" rx="14" ry="9" fill="${k}"/>${lab(78,130,44,40)}`,
+    serum:`<rect x="72" y="104" width="56" height="98" rx="14" fill="${c}"/><rect x="94" y="56" width="12" height="50" fill="${k}"/><rect x="82" y="46" width="36" height="12" rx="5" fill="${k}"/>${lab(80,138,40,36)}`,
+    mask:`<rect x="52" y="124" width="96" height="78" rx="14" fill="${c}"/><rect x="46" y="98" width="108" height="30" rx="9" fill="${k}"/>${lab(66,146,68,30)}`,
+    styling:`<rect x="72" y="78" width="56" height="124" rx="12" fill="${c}"/><rect x="82" y="56" width="36" height="24" rx="5" fill="${k}"/><rect x="108" y="44" width="16" height="12" rx="3" fill="${k}"/>${lab(80,120,40,44)}`
+  };
+  return `<svg viewBox="0 0 200 220" aria-hidden="true">${sh}${s[t]}</svg>`;
+}
+
+let filter="all",wish=new Set();
+const grid=document.getElementById("grid"),count=document.getElementById("count"),wc=document.getElementById("wcount");
+
+function render(){
+  const list=P.map((p,i)=>({p,i})).filter(({p})=>filter==="all"||p[0]===filter);
+  grid.innerHTML=list.map(({p,i})=>{
+    const pic=p[4]?`<img src="${p[4]}" alt="${p[1]}" loading="lazy">`:art(p[0],p[3]);
+    return `<article class="card"><button class="heart" data-i="${i}" aria-pressed="${wish.has(i)}" aria-label="Add ${p[1]} to wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.400-8-11a4.800 4.800 0 0 1 8-3.500A4.800 4.800 0 0 1 20 10c0 5.600-8 11-8 11z"/></svg></button><div class="art">${pic}</div><p class="cat">${cats[p[0]]}</p><h3>${p[1]}</h3><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><div class="price">₹${p[2].toLocaleString("en-IN")}</div><button class="add" data-i="${i}">Add to Cart</button></article>`;
+  }).join("");
+  count.textContent=`Showing ${list.length} of ${P.length} products`;
+}
+
+const fb=document.getElementById("filters");
+fb.innerHTML=[["all","All"],...Object.entries(cats)].map(([k,v])=>`<button class="f" data-k="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
+fb.addEventListener("click",e=>{const b=e.target.closest(".f");if(!b)return;filter=b.dataset.k;fb.querySelectorAll(".f").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+grid.addEventListener("click",e=>{const h=e.target.closest(".heart");if(!h)return;const i=+h.dataset.i;wish.has(i)?wish.delete(i):wish.add(i);h.setAttribute("aria-pressed",wish.has(i));wc.textContent=wish.size});
+
+/* Placeholder links stay put; newsletter validation */
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener("click",e=>e.preventDefault()));
+document.getElementById("sub").addEventListener("submit",e=>{
+  e.preventDefault();const v=document.getElementById("email").value.trim(),m=document.getElementById("msg");
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.textContent="Thank you for subscribing. Watch your inbox for hair care tips.";e.target.reset()}
+  else m.textContent="Enter a valid email address, like name@example.com."});
+
+/* Add to cart */
+let cart=0;
+const cc=document.getElementById("ccount"),toast=document.getElementById("toast"),toastMsg=document.getElementById("toastMsg");let tt;
+grid.addEventListener("click",e=>{const a=e.target.closest(".add");if(!a)return;
+  cart++;cc.textContent=cart;
+  toastMsg.textContent=`${P[+a.dataset.i][1]} added to cart`;
+  toast.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("show"),2200)});
+render();
+</script>
+</body>
+</html>

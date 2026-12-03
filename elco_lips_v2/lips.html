@@ -35,15 +35,23 @@
 
                 <li><a href="../elco_contact/index.html">Home</a></li>
 
-                <li><a href="../Face/face.html">Face</a></li>
 
-                <li><a href="../Eyes/eye.html">Eyes</a></li>
+           <li><a href="../Face/face.html">Face</a></li>
 
-                <li><a href="../elco_lips_v2/lips.html">Lips</a></li>
+            <li><a href="../Eyes/eye.html">Eyes</a></li>
 
-                <li><a href="../Nails_Design/nail.html">Nails</a></li>
-                <li><a href="../Accessories/accessories.html">Accessories</a></li>
-                <li><a href="../elco_contact/contact.html">Contact</a></li>
+
+            <li><a href="../elco_lips_v2/lips.html" class="active">Lips</a></li>
+
+            <li><a href="../Nails_Design/nail.html">Nails</a></li>
+
+            <li><a href="../Hair/hair.html">Hair</a></li>
+            <li><a href="../Accessories/accessories.html" >Accessories</a></li>
+            <li><a href="../Tips/tips.html">Tips</a></li>
+
+
+
+            <li><a href="../elco_contact/contact.html">Contact</a></li>
 
             </ul>
 
@@ -93,7 +101,7 @@
 
             <div class="hero-buttons">
 
-                <button class="shopBtn" id="shopBtn">
+                <button class="shopBtn" id="shopBtn" onclick="products">
 
                     Shop Collection
 
@@ -167,7 +175,43 @@
         </div>
 
     </section>
+    <!-- ================= COMMERCIAL ================= -->
+<!-- ================= COMMERCIAL ================= -->
+<!-- ================= COMMERCIAL ================= -->
+<section class="commercial" id="commercial">
+    <div class="film" id="videoStage">
 
+        <video id="adVideo" autoplay muted loop playsinline preload="auto" poster="poster.jpg">
+            <source src="lipsvideo.mp4" type="video/mp4">
+        </video>
+
+        <div class="film-grade"></div>
+        <div class="film-tint"></div>
+        <div class="film-glow"></div>
+        <div class="film-grain"></div>
+        <canvas id="sparkles"></canvas>
+
+        <div class="film-caption">
+            <span class="eyebrow">The ELCO Lip Film</span>
+            <h2>Colour that <em>speaks</em><br>before you do.</h2>
+
+            <p class="shade-label">Shade &mdash; <b id="shadeName">Ruby Red</b></p>
+            <div class="swatches">
+                <button class="swatch active" style="--c:#7B001C" data-color="#7B001C" data-name="Ruby Red" aria-label="Ruby Red"></button>
+                <button class="swatch" style="--c:#A31621" data-color="#A31621" data-name="Wine Kiss" aria-label="Wine Kiss"></button>
+                <button class="swatch" style="--c:#C2185B" data-color="#C2185B" data-name="Royal Pink" aria-label="Royal Pink"></button>
+                <button class="swatch" style="--c:#E91E63" data-color="#E91E63" data-name="Vivid Pink" aria-label="Vivid Pink"></button>
+                <button class="swatch" style="--c:#6A1B4D" data-color="#6A1B4D" data-name="Royal Magenta" aria-label="Royal Magenta"></button>
+            </div>
+
+            <a href="#products" class="film-cta">Shop the Shades</a>
+        </div>
+
+        <button class="video-sound" id="videoSound" aria-label="Toggle sound">
+            <i class="fa-solid fa-volume-xmark"></i>
+        </button>
+    </div>
+</section>
     <!-- ================= PRODUCTS ================= -->
 
     <section class="products" id="products">

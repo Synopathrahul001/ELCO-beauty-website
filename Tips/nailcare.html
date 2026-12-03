@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nail Care</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#EEF0FB;--surface:#FFFFFF;--ink:#1D2151;--muted:#575C8A;--line:#D5D9F0;
+  --indigo:#262B7A;--red:#E0415A;--mint:#2FA987;--gold:#E0A526;--orchid:#A55BC4;--sky:#3C86D6;--tang:#EA7A38;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1030;--surface:#1A1E4B;--ink:#EAECFB;--muted:#A5AAD6;--line:#30356E}}
+:root[data-theme="dark"]{--bg:#0E1030;--surface:#1A1E4B;--ink:#EAECFB;--muted:#A5AAD6;--line:#30356E}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.hero{padding:64px 0 40px;position:relative;overflow:hidden}
+h1{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(2.8rem,9vw,6rem);line-height:.95;letter-spacing:-.03em;margin:0 0 20px;max-width:10ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:52ch;margin:0 0 28px}
+.nails{position:absolute;right:0;top:0;height:100%;width:min(420px,58%);display:flex;align-items:center;justify-content:flex-end;gap:10px;pointer-events:none;padding-right:8px}
+.nails i{display:block;width:clamp(34px,7vw,56px);border-radius:999px 999px 14px 14px;transform-origin:bottom;animation:rise .8s cubic-bezier(.3,.8,.3,1) both}
+.nails i:nth-child(1){height:130px;background:var(--red)}
+.nails i:nth-child(2){height:170px;background:var(--gold);animation-delay:.1s}
+.nails i:nth-child(3){height:190px;background:var(--orchid);animation-delay:.2s}
+.nails i:nth-child(4){height:165px;background:var(--mint);animation-delay:.3s}
+.nails i:nth-child(5){height:120px;background:var(--sky);animation-delay:.4s}
+@keyframes rise{from{transform:scaleY(.1);opacity:0}to{transform:scaleY(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.nails i{animation:none}}
+.finder{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:40px}
+.finder h2{font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem;margin:0 0 4px}
+.finder p{margin:0 0 14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:500;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--indigo)}
+.chip[aria-pressed="true"]{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.chip:focus-visible,summary:focus-visible,.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .top{height:96px;display:flex;align-items:center;padding:0 20px;gap:14px;color:#fff}
+.card .top svg{width:52px;height:52px;flex:none}
+.card h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.6rem;margin:0;letter-spacing:-.01em}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card p{margin:0}
+.meta{font-size:.92rem;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.when{align-self:flex-start;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.tip{display:none;background:var(--bg);border-left:4px solid var(--red);padding:10px 12px;border-radius:0 10px 10px 0;font-size:.95rem}
+.tip.on{display:block}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:1.2rem;line-height:1}
+details[open] summary::after{content:"–"}
+details ol{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:.95rem}
+.care{background:var(--indigo);color:#fff;border-radius:22px;padding:32px 24px;margin-bottom:32px}
+.care h2{font-family:'Bricolage Grotesque',sans-serif;font-size:1.9rem;margin:0 0 6px}
+.care>p{margin:0 0 18px;color:#D3D7F6}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{font:inherit;font-weight:600;padding:8px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
+.tab[aria-selected="true"]{background:#fff;color:var(--indigo);border-color:#fff}
+.steps{display:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.steps.on{display:grid}
+.steps li{background:rgba(255,255,255,.1);border-radius:14px;padding:14px}
+.steps b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem}
+.steps span{font-size:.9rem;color:#D3D7F6}
+footer{padding:0 0 40px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="nails" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <h1>Nails, done right</h1>
+  <p class="lede">Six nail care essentials, what each one does, and how to use it. Pick your nail concern to see what to focus on.</p>
+</header>
+
+<section class="finder" aria-labelledby="f-h">
+  <h2 id="f-h">What do your nails need most?</h2>
+  <p>Choose one to get a tip on every product.</p>
+  <div class="chips" id="chips" role="group" aria-label="Nail concern">
+    <button class="chip" data-k="weak" aria-pressed="false">Weak or brittle</button>
+    <button class="chip" data-k="peel" aria-pressed="false">Peeling or splitting</button>
+    <button class="chip" data-k="short" aria-pressed="false">Short or bitten</button>
+    <button class="chip" data-k="long" aria-pressed="false">Polish that lasts</button>
+    <button class="chip" data-k="sens" aria-pressed="false">Sensitive skin</button>
+  </div>
+</section>
+
+<main class="grid">
+
+<article class="card" data-id="polish">
+  <div class="top" style="background:var(--red)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="24" width="24" height="22" rx="6"/><rect x="21" y="8" width="10" height="16" rx="2"/><path d="M20 34c3 2 9 2 12 0"/></svg>
+    <h3>Nail polish</h3>
+  </div>
+  <div class="body">
+    <p>Adds colour and shine. Gel-effect and regular polishes both work at home.</p>
+    <span class="when">Change every 1–2 weeks</span>
+    <p class="meta"><b>Look for:</b> formulas labeled “free from” harsh ingredients if you’re sensitive, and a brush that’s wide and flat.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Apply a thin coat from the center, then each side.</li><li>Wait 2 minutes, then add a second thin coat.</li><li>Cap the free edge to help prevent chipping.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="coat">
+  <div class="top" style="background:var(--sky)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h32M10 26h32M10 38h32"/><path d="M16 14v24M36 14v24" stroke-dasharray="2 6"/></svg>
+    <h3>Base and top coat</h3>
+  </div>
+  <div class="body">
+    <p>Base coat protects your nails and helps polish stick. Top coat adds shine and extends wear.</p>
+    <span class="when">With every manicure</span>
+    <p class="meta"><b>Look for:</b> a strengthening base coat for weak nails and a quick-dry, glossy top coat.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Apply one thin layer of base coat on clean, dry nails.</li><li>Add colour once the base is dry to the touch.</li><li>Finish with top coat, and refresh it every 2–3 days.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="file">
+  <div class="top" style="background:var(--mint)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40L38 10c2-2 5 0 4 3L20 44c-3 2-8 1-8-4z"/><path d="M20 30l4 4M26 24l4 4M32 18l4 4"/></svg>
+    <h3>Files and buffers</h3>
+  </div>
+  <div class="body">
+    <p>Shape the nail edge and smooth ridges for an even surface.</p>
+    <span class="when">Weekly, or when nails snag</span>
+    <p class="meta"><b>Look for:</b> a fine grit (180–240) file. Glass or crystal files are gentler on thin nails.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>File in one direction, from the side toward the center.</li><li>Avoid sawing back and forth, which can cause splits.</li><li>Buff the surface lightly, only once in a while.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="cuticle">
+  <div class="top" style="background:var(--gold);color:#1D2151">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#1D2151" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 6c8 8 14 16 14 24a14 14 0 0 1-28 0c0-8 6-16 14-24z"/><path d="M20 34c1 3 3 5 6 5"/></svg>
+    <h3>Cuticle oil and cream</h3>
+  </div>
+  <div class="body">
+    <p>Keeps the skin around your nails soft and helps prevent hangnails and dryness.</p>
+    <span class="when">Daily, ideally at night</span>
+    <p class="meta"><b>Look for:</b> jojoba, almond, or vitamin E oils; thicker balms for very dry hands.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Place a small drop at the base of each nail.</li><li>Massage into the nail and surrounding skin for 20 seconds.</li><li>Gently push back softened cuticles only. Don’t cut them.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="clipper">
+  <div class="top" style="background:var(--orchid)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 34l30-18"/><path d="M10 34c-3 3 0 8 4 6l28-14"/><path d="M42 26l-4 6"/><circle cx="12" cy="38" r="2"/></svg>
+    <h3>Nail clippers</h3>
+  </div>
+  <div class="body">
+    <p>Trim nails to length quickly and cleanly.</p>
+    <span class="when">Every 1–2 weeks</span>
+    <p class="meta"><b>Look for:</b> sharp stainless-steel clippers. Use a straight-edge for toenails and a curved one for fingernails.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Trim after a bath or shower, when nails are soft.</li><li>Cut in small snips rather than one big cut.</li><li>Smooth the edge with a file afterwards.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="remover">
+  <div class="top" style="background:var(--tang)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="22" width="20" height="24" rx="5"/><path d="M21 22v-6h10v6M26 16V8"/><path d="M26 8c4 0 6 2 8 2"/><path d="M22 34h8"/></svg>
+    <h3>Polish remover</h3>
+  </div>
+  <div class="body">
+    <p>Takes off old polish so your nails are clean for the next coat.</p>
+    <span class="when">When changing polish</span>
+    <p class="meta"><b>Look for:</b> acetone-free, moisturizing removers for weak or dry nails. Acetone works faster on glitter and gel-effect polish.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Soak a cotton pad and hold it on the nail for about 10 seconds.</li><li>Wipe from the cuticle to the tip in one pass.</li><li>Wash your hands and apply cuticle oil afterwards.</li></ol></details>
+  </div>
+</article>
+
+</main>
+
+<section class="care" aria-labelledby="c-h">
+  <h2 id="c-h">Your routine</h2>
+  <p>A simple order that protects your nails.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-p="mani">At-home manicure</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="daily">Daily care</button>
+  </div>
+  <ol class="steps on" id="mani">
+    <li><b>Remove</b><span>Old polish</span></li>
+    <li><b>Trim and file</b><span>Shape the edge</span></li>
+    <li><b>Cuticles</b><span>Soften and push back gently</span></li>
+    <li><b>Base coat</b><span>One thin layer</span></li>
+    <li><b>Polish</b><span>Two thin coats</span></li>
+    <li><b>Top coat</b><span>Seal and cap the edge</span></li>
+  </ol>
+  <ol class="steps" id="daily">
+    <li><b>Moisturize</b><span>Hand cream through the day</span></li>
+    <li><b>Cuticle oil</b><span>At night</span></li>
+    <li><b>Wear gloves</b><span>For dishes and cleaning</span></li>
+    <li><b>Don’t pick</b><span>Don’t peel polish or bite nails</span></li>
+  </ol>
+</section>
+
+<footer>General guidance only. Patch-test new products, and see a doctor for nails that change colour, thicken, or become painful.</footer>
+</div>
+
+<script>
+const tips={
+ weak:{polish:"Choose breathable or nail-care polishes, and give nails a break between manicures.",coat:"Use a strengthening base coat.",file:"Use a fine file or glass file and keep nails short and rounded.",cuticle:"Apply cuticle oil daily to keep nails flexible.",clipper:"Trim little and often so nails don’t catch and tear.",remover:"Use an acetone-free remover and don’t scrape polish."},
+ peel:{polish:"Avoid peeling polish off, remove it with remover instead.",coat:"A ridge-filling or strengthening base helps bind layers.",file:"File in one direction and avoid sawing.",cuticle:"Oil nails and fingertips every night.",clipper:"Cut straight across and file the edge smooth.",remover:"Use a moisturizing remover and follow with oil."},
+ short:{polish:"Light or sheer shades make short nails look neat.",coat:"A strengthening base coat helps nails grow without breaking.",file:"Keep a soft file handy to smooth rough edges.",cuticle:"Healthy cuticles make short nails look polished.",clipper:"Trim only when necessary.",remover:"Choose a gentle remover to avoid drying."},
+ long:{polish:"Apply thin coats and cap the free edge.",coat:"Don’t skip base and top coats. Refresh the top coat every few days.",file:"Wipe nails with remover before polish for better grip.",cuticle:"Use oil after polish has fully dried.",clipper:"Shape nails before polishing.",remover:"Wipe nails clean before the base coat."},
+ sens:{polish:"Pick polishes that list what they leave out and patch-test first.",coat:"Choose fragrance-free base and top coats.",file:"Use a soft file, not a harsh metal one.",cuticle:"Fragrance-free, simple oils like jojoba suit most.",clipper:"Clean clippers with alcohol before use.",remover:"Acetone-free and fragrance-free, and wash hands afterwards."}
+};
+const chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('.card');
+chips.forEach(c=>c.addEventListener('click',()=>{
+  const on=c.getAttribute('aria-pressed')==='true';
+  chips.forEach(x=>x.setAttribute('aria-pressed','false'));
+  cards.forEach(card=>{
+    const tip=card.querySelector('.tip');
+    if(on){tip.classList.remove('on');tip.textContent='';return}
+    tip.textContent=tips[c.dataset.k][card.dataset.id];tip.classList.add('on');
+  });
+  if(!on)c.setAttribute('aria-pressed','true');
+}));
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('.steps').forEach(s=>s.classList.toggle('on',s.id===t.dataset.p));
+}));
+</script>
+</body>
+</html>

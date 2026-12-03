@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haircare</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F3F1F8;--surface:#FFFFFF;--ink:#2B1C3E;--muted:#625773;--line:#DDD7E9;
+  --plum:#3B2658;--amber:#E3A62B;--teal:#2C7C77;--rose:#C9506F;--sky:#4F7FC2;--moss:#6E8B3D;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171020;--surface:#241A33;--ink:#F1ECF8;--muted:#B5A9C8;--line:#3A2D4F}}
+:root[data-theme="dark"]{--bg:#171020;--surface:#241A33;--ink:#F1ECF8;--muted:#B5A9C8;--line:#3A2D4F}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.hero{padding:64px 0 40px;position:relative;overflow:hidden}
+h1{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(2.8rem,9vw,6rem);line-height:.95;letter-spacing:-.03em;margin:0 0 20px;max-width:12ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:52ch;margin:0 0 28px}
+.strands{position:absolute;right:-40px;top:0;width:min(520px,70%);height:100%;opacity:.9;pointer-events:none}
+.strands path{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s ease-out forwards}
+.strands path:nth-child(2){animation-delay:.2s}.strands path:nth-child(3){animation-delay:.4s}.strands path:nth-child(4){animation-delay:.6s}.strands path:nth-child(5){animation-delay:.8s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.strands path{animation:none;stroke-dashoffset:0}}
+.finder{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:40px;position:relative}
+.finder h2{font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem;margin:0 0 4px}
+.finder p{margin:0 0 14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:500;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--plum)}
+.chip[aria-pressed="true"]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.chip:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .top{height:96px;display:flex;align-items:center;padding:0 20px;gap:14px;color:#fff}
+.card .top svg{width:52px;height:52px;flex:none}
+.card h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.6rem;margin:0;letter-spacing:-.01em}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card p{margin:0}
+.meta{font-size:.92rem;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.tip{display:none;background:var(--bg);border-left:4px solid var(--amber);padding:10px 12px;border-radius:0 10px 10px 0;font-size:.95rem}
+.tip.on{display:block}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:1.2rem;line-height:1}
+details[open] summary::after{content:"–"}
+details ol{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:.95rem}
+.card.dim{opacity:.55}
+.routine{background:var(--plum);color:#fff;border-radius:22px;padding:32px 24px;margin-bottom:56px}
+.routine h2{font-family:'Bricolage Grotesque',sans-serif;font-size:1.9rem;margin:0 0 6px}
+.routine>p{margin:0 0 20px;color:#D9CFEA}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.steps li{background:rgba(255,255,255,.1);border-radius:14px;padding:14px}
+.steps b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem}
+.steps span{font-size:.9rem;color:#D9CFEA}
+footer{padding:0 0 40px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <svg class="strands" viewBox="0 0 400 400" aria-hidden="true">
+    <path d="M380 0C300 80 360 160 270 230S300 340 200 400" stroke="#E3A62B"/>
+    <path d="M340 0C260 90 320 170 230 240S260 340 160 400" stroke="#C9506F"/>
+    <path d="M300 0C220 100 280 180 190 250S220 350 120 400" stroke="#2C7C77"/>
+    <path d="M420 0C340 70 400 150 310 220S340 330 240 400" stroke="#4F7FC2"/>
+    <path d="M260 0C180 110 240 190 150 260S180 360 80 400" stroke="#6E8B3D"/>
+  </svg>
+  <h1>Haircare, from root to tip</h1>
+  <p class="lede">Six product types, what each one does, and how to use it. Pick your hair concern to see what to focus on.</p>
+</header>
+
+<section class="finder" aria-labelledby="f-h">
+  <h2 id="f-h">What does your hair need most?</h2>
+  <p>Choose one to get a tip on every product type.</p>
+  <div class="chips" id="chips" role="group" aria-label="Hair concern">
+    <button class="chip" data-k="dry" aria-pressed="false">Dry and rough</button>
+    <button class="chip" data-k="oily" aria-pressed="false">Oily scalp</button>
+    <button class="chip" data-k="frizz" aria-pressed="false">Frizzy</button>
+    <button class="chip" data-k="damage" aria-pressed="false">Damaged or colored</button>
+    <button class="chip" data-k="fall" aria-pressed="false">Thinning or hair fall</button>
+  </div>
+</section>
+
+<main class="grid" id="grid">
+
+<article class="card" data-id="shampoo">
+  <div class="top" style="background:var(--sky)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="18" width="22" height="30" rx="6"/><path d="M21 18v-6h10v6M26 12V6h8"/><path d="M20 30h12"/></svg>
+    <h3>Shampoo</h3>
+  </div>
+  <div class="body">
+    <p>Cleans the scalp and hair of oil, sweat, and product buildup.</p>
+    <p class="meta"><b>Look for:</b> a type that matches your scalp (clarifying, moisturizing, anti-dandruff, sulfate-free).</p>
+    <p class="tip" data-t="dry oily frizz damage fall"></p>
+    <details><summary>How to use</summary><ol><li>Wet hair fully.</li><li>Use a coin-sized amount and massage into the scalp.</li><li>Rinse well, letting the suds run down the lengths.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="conditioner">
+  <div class="top" style="background:var(--teal)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 46V20c0-4 3-7 7-7h10c4 0 7 3 7 7v26z"/><path d="M20 13V8h12v5"/><path d="M20 28c4 3 8-3 12 0"/></svg>
+    <h3>Conditioner</h3>
+  </div>
+  <div class="body">
+    <p>Smooths the hair surface after shampooing, so hair detangles easily and feels soft.</p>
+    <p class="meta"><b>Look for:</b> lightweight formulas for fine hair, richer creams for thick or curly hair.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Squeeze water from hair after shampoo.</li><li>Apply from mid-lengths to ends, avoiding the scalp.</li><li>Leave for 2–3 minutes, then rinse.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="oil">
+  <div class="top" style="background:var(--amber);color:#2B1C3E">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#2B1C3E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 6C18 18 14 24 14 31a12 12 0 0 0 24 0c0-7-4-13-12-25z"/><path d="M20 32a6 6 0 0 0 6 6"/></svg>
+    <h3>Hair oil</h3>
+  </div>
+  <div class="body">
+    <p>Nourishes the scalp and seals moisture into the hair, and can add shine.</p>
+    <p class="meta"><b>Look for:</b> coconut, almond, argan, or castor oil. Lighter oils suit fine hair.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Warm a few drops between your palms.</li><li>Massage into the scalp, or smooth over the lengths and ends.</li><li>Leave 30 minutes or overnight before washing, or use a tiny amount on dry hair for shine.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="serum">
+  <div class="top" style="background:var(--rose)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="19" y="22" width="14" height="24" rx="4"/><path d="M23 22v-8h6v8M26 14V6"/><path d="M26 6h-5"/><path d="M26 30v8"/></svg>
+    <h3>Hair serum</h3>
+  </div>
+  <div class="body">
+    <p>A silicone- or oil-based finish that tames frizz, protects against heat, and adds gloss.</p>
+    <p class="meta"><b>Look for:</b> heat-protectant labels if you style with tools.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Start with 1–2 pumps on damp or dry hair.</li><li>Smooth from mid-lengths to ends.</li><li>Add more only if needed, so hair doesn’t look greasy.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="mask">
+  <div class="top" style="background:var(--plum)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="26" cy="34" rx="18" ry="10"/><path d="M8 34v-4c0-6 8-10 18-10s18 4 18 10v4"/><path d="M20 16c2-4 8-4 12 0"/></svg>
+    <h3>Hair masks</h3>
+  </div>
+  <div class="body">
+    <p>A deep-conditioning treatment that repairs and hydrates more intensely than regular conditioner.</p>
+    <p class="meta"><b>Look for:</b> protein for weak hair, humectants like glycerin or honey for dry hair.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Apply to clean, damp hair after shampoo.</li><li>Comb through and leave for 10–20 minutes.</li><li>Rinse well. Use once a week.</li></ol></details>
+  </div>
+</article>
+
+<article class="card" data-id="styling">
+  <div class="top" style="background:var(--moss)">
+    <svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="20" width="18" height="26" rx="4"/><path d="M21 20v-6h10v6"/><path d="M12 10l-4-3M40 10l4-3M26 8V3"/></svg>
+    <h3>Styling products</h3>
+  </div>
+  <div class="body">
+    <p>Gels, creams, mousses, sprays, and waxes that shape hair and hold a style.</p>
+    <p class="meta"><b>Look for:</b> light hold for waves, strong hold for sleek or sculpted looks. Heat spray before blow-drying.</p>
+    <p class="tip"></p>
+    <details><summary>How to use</summary><ol><li>Apply to damp hair for hold, or to dry hair for finishing.</li><li>Start small, then build up.</li><li>Wash out regularly to avoid buildup.</li></ol></details>
+  </div>
+</article>
+
+</main>
+
+<section class="routine" aria-labelledby="r-h">
+  <h2 id="r-h">A simple wash-day order</h2>
+  <p>Not every step is needed every time.</p>
+  <ol class="steps">
+    <li><b>Oil</b><span>Optional pre-wash treatment</span></li>
+    <li><b>Shampoo</b><span>Scalp first</span></li>
+    <li><b>Mask or conditioner</b><span>Lengths and ends</span></li>
+    <li><b>Serum</b><span>On damp hair</span></li>
+    <li><b>Styling</b><span>Shape and set</span></li>
+  </ol>
+</section>
+
+<footer>General guidance only. If you have scalp pain, patches of hair loss, or a persistent rash, see a dermatologist.</footer>
+</div>
+
+<script>
+const tips={
+ dry:{shampoo:"Pick a moisturizing, sulfate-free shampoo and wash less often.",conditioner:"Use a rich conditioner every wash, left on for a few minutes.",oil:"Oil the lengths before washing, or add a drop to dry ends.",serum:"A nourishing serum on damp hair locks in moisture.",mask:"Use a hydrating mask once a week.",styling:"Choose creams over alcohol-heavy gels or sprays."},
+ oily:{shampoo:"Use a clarifying or balancing shampoo and focus on the scalp.",conditioner:"Apply to ends only, never the roots.",oil:"Skip scalp oiling, or keep it to a small amount on the ends.",serum:"Use a very light serum, ends only.",mask:"A light mask every 2 weeks is enough.",styling:"Pick lightweight mousse or texture spray."},
+ frizz:{shampoo:"A smoothing, sulfate-free shampoo helps reduce roughness.",conditioner:"Use a creamy conditioner and rinse with cool water.",oil:"A few drops on damp hair calm flyaways.",serum:"This is your key product. Smooth through damp hair.",mask:"Use a smoothing mask weekly.",styling:"Anti-frizz cream or gel on damp hair."},
+ damage:{shampoo:"Use a gentle color-safe shampoo.",conditioner:"Choose a repairing, bond-building conditioner.",oil:"Use on ends to reduce split-end look.",serum:"Choose a heat-protecting serum before any tools.",mask:"Use a protein or repair mask weekly.",styling:"Use heat protectant every time and limit hot tools."},
+ fall:{shampoo:"Use a gentle shampoo and massage the scalp softly.",conditioner:"Keep conditioner on the lengths, away from the scalp.",oil:"Gentle scalp massage with oil can be a calming routine.",serum:"Choose a light serum that doesn’t weigh hair down.",mask:"Use a strengthening mask once a week.",styling:"Avoid tight styles and heavy gels."}
+};
+const chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('.card');
+chips.forEach(c=>c.addEventListener('click',()=>{
+  const on=c.getAttribute('aria-pressed')==='true';
+  chips.forEach(x=>x.setAttribute('aria-pressed','false'));
+  cards.forEach(card=>{
+    const tip=card.querySelector('.tip');
+    if(on){tip.classList.remove('on');tip.textContent='';return}
+    tip.textContent=tips[c.dataset.k][card.dataset.id];tip.classList.add('on');
+  });
+  if(!on)c.setAttribute('aria-pressed','true');
+}));
+</script>
+</body>
+</html>
